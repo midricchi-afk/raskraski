@@ -1,0 +1,48 @@
+{% load static store_text %}
+<article class="free-card book-free-card" data-book-gallery-scope aria-labelledby="logic-paths-free-title">
+  <div class="free-art book-free-visual">
+    <div class="book-gallery" data-book-gallery data-base="{% static 'book2/' %}">
+      <div class="book-gallery-frame">
+        <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
+          <img data-gallery-image src="{% if logic_paths_free_pack and logic_paths_free_pack.cover %}{{ logic_paths_free_pack.cover.url }}{% else %}{% static 'book2/9.png' %}{% endif %}" alt="Обложка книги «Логические дорожки: соединяй и считай»">
+          <span class="book-gallery-zoom" aria-hidden="true">+</span>
+        </button>
+        <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
+        <button class="book-gallery-arrow book-gallery-next" type="button" data-gallery-next aria-label="Следующее изображение">&#8250;</button>
+        <span class="book-gallery-count" data-gallery-count aria-live="polite">1 / 5</span>
+      </div>
+      <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
+      <template data-gallery-sources>
+        <img data-gallery-source src="{% if logic_paths_free_pack and logic_paths_free_pack.cover %}{{ logic_paths_free_pack.cover.url }}{% else %}{% static 'book2/9.png' %}{% endif %}" alt="Обложка книги «Логические дорожки: соединяй и считай»">
+        {% if logic_paths_free_pack and logic_paths_free_pack.previews.exists %}
+          {% for preview in logic_paths_free_pack.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+        {% else %}
+          <img data-gallery-source src="{% static 'book2/10.png' %}" alt="Страница 1"><img data-gallery-source src="{% static 'book2/11.png' %}" alt="Страница 2"><img data-gallery-source src="{% static 'book2/12.png' %}" alt="Страница 3"><img data-gallery-source src="{% static 'book2/13.png' %}" alt="Страница 4">
+        {% endif %}
+      </template>
+    </div>
+  </div>
+  <div class="free-copy book-free-copy">
+    <span class="tag" data-en="Children · Ages 3–5" data-ru="Дети · 3–5 лет">Дети · 3–5 лет</span>
+    <h3 id="logic-paths-free-title" data-en="Logic Paths: Connect &amp; Count" data-ru="{{ logic_paths_free_pack.title }}">{{ logic_paths_free_pack.title }}</h3>
+    <p data-en="Help your child learn early counting and logic by connecting colorful fruits, vegetables, and shapes in the right order." data-ru="{{ logic_paths_free_pack.description }}">{{ logic_paths_free_pack.description|first_sentence }}</p>
+    <details class="book-info-details">
+      <summary data-en="Full description and book details" data-ru="Описание и характеристики книги">Описание и характеристики книги</summary>
+      <div class="book-details-content">
+        {% include 'store/partials/book_details_content.html' with book_key='logic' description=logic_paths_free_pack.description details=logic_paths_free_pack.details %}
+      </div>
+    </details>
+    {% if logic_paths_free_pack and logic_paths_free_pack.pdf %}
+      <a class="button button-secondary book-download-button" href="{% url 'subscribe' logic_paths_free_pack.id %}" data-en="Download free PDF" data-ru="Скачать бесплатный PDF">Скачать бесплатный PDF</a>
+    {% else %}
+      <button class="button button-secondary book-download-button" type="button" disabled title="Загрузите PDF-файл книги в админке" data-en="Download free PDF" data-ru="Скачать бесплатный PDF">Скачать бесплатный PDF</button>
+    {% endif %}
+  </div>
+  <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
+    <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
+    <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
+    <img data-lightbox-image src="{% static 'book2/9.png' %}" alt="Обложка книги «Логические дорожки: соединяй и считай»">
+    <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
+    <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 5</span>
+  </dialog>
+</article>

@@ -1,0 +1,16 @@
+{% extends 'store/base.html' %}
+{% block title %}Вход | Puzzle Garden{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <span class="eyebrow" data-en="My account" data-ru="Личный кабинет">My account</span>
+    <h1 data-en="Welcome back" data-ru="С возвращением">Welcome back</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button-primary" type="submit" data-en="Log in" data-ru="Войти">Log in</button>
+    </form>
+    <p data-en="New here?" data-ru="Впервые здесь?">New here? <a href="{% url 'signup' %}" data-en="Create an account" data-ru="Создать аккаунт">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

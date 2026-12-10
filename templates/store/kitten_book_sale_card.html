@@ -1,0 +1,51 @@
+{% load static store_text %}
+<article class="product-card kitten-sale-card" data-book-gallery-scope>
+  <div class="product-visual kitten-sale-visual">
+    <div class="book-gallery" data-book-gallery data-base="{% static 'book/' %}">
+      <div class="book-gallery-frame">
+        <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
+          <img data-gallery-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="{{ product.title }}">
+          <span class="book-gallery-zoom" aria-hidden="true">+</span>
+        </button>
+        <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
+        <button class="book-gallery-arrow book-gallery-next" type="button" data-gallery-next aria-label="Следующее изображение">&#8250;</button>
+        <span class="book-gallery-count" data-gallery-count aria-live="polite">1 / 8</span>
+      </div>
+      <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
+      <template data-gallery-sources>
+        <img data-gallery-source src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="{{ product.title }}">
+        {% if product.previews.exists %}
+          {% for preview in product.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+        {% else %}
+          <img data-gallery-source src="{% static 'book/2.png' %}" alt="Страница 1"><img data-gallery-source src="{% static 'book/3.png' %}" alt="Страница 2"><img data-gallery-source src="{% static 'book/4.png' %}" alt="Страница 3"><img data-gallery-source src="{% static 'book/5.png' %}" alt="Страница 4"><img data-gallery-source src="{% static 'book/6.png' %}" alt="Страница 5"><img data-gallery-source src="{% static 'book/7.png' %}" alt="Страница 6"><img data-gallery-source src="{% static 'book/8.png' %}" alt="Страница 7">
+        {% endif %}
+      </template>
+    </div>
+  </div>
+  <div class="product-body">
+    <span class="tag" data-en="Children · Ages 4–8" data-ru="Дети · 4–8 лет">Дети · 4–8 лет</span>
+    <h3 data-en="Kittens' Garden Adventures" data-ru="{{ product.title }}">{{ product.title }}</h3>
+    <details class="book-info-details">
+      <summary data-en="Book description and details" data-ru="Описание и характеристики книги">Описание и характеристики книги</summary>
+      <div class="book-details-content">
+        {% include 'store/partials/book_details_content.html' with book_key='kittens' description=product.description details=product.details %}
+      </div>
+    </details>
+    <div class="kitten-sale-price">
+      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</p>
+      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</p>
+    </div>
+    <div class="product-actions">
+      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</a>
+      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% else %}<button class="button book-buy-button" type="button" disabled data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</button>{% endif %}
+      <a class="button book-buy-button" href="{{ product.amazon_url|default:'https://www.amazon.com/dp/B0HT82P3XJ' }}" target="_blank" rel="noopener noreferrer" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>
+    </div>
+  </div>
+  <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
+    <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
+    <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
+    <img data-lightbox-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="{{ product.title }}">
+    <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
+    <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 8</span>
+  </dialog>
+</article>

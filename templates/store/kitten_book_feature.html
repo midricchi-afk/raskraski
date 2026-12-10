@@ -1,0 +1,48 @@
+{% load static store_text %}
+<article class="free-card book-free-card kitten-free-card" data-book-gallery-scope aria-labelledby="kitten-book-title">
+  <div class="free-art book-free-visual">
+    <div class="book-gallery" data-book-gallery data-base="{% static 'book/' %}">
+      <div class="book-gallery-frame">
+        <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
+          <img data-gallery-image src="{% if kitten_free_pack and kitten_free_pack.cover %}{{ kitten_free_pack.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Обложка книги «Приключения в саду котят»">
+          <span class="book-gallery-zoom" aria-hidden="true">+</span>
+        </button>
+        <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
+        <button class="book-gallery-arrow book-gallery-next" type="button" data-gallery-next aria-label="Следующее изображение">&#8250;</button>
+        <span class="book-gallery-count" data-gallery-count aria-live="polite">1 / 8</span>
+      </div>
+      <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
+      <template data-gallery-sources>
+        <img data-gallery-source src="{% if kitten_free_pack and kitten_free_pack.cover %}{{ kitten_free_pack.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Обложка книги «Приключения в саду котят»">
+        {% if kitten_free_pack and kitten_free_pack.previews.exists %}
+          {% for preview in kitten_free_pack.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+        {% else %}
+          <img data-gallery-source src="{% static 'book/2.png' %}" alt="Страница 1"><img data-gallery-source src="{% static 'book/3.png' %}" alt="Страница 2"><img data-gallery-source src="{% static 'book/4.png' %}" alt="Страница 3"><img data-gallery-source src="{% static 'book/5.png' %}" alt="Страница 4"><img data-gallery-source src="{% static 'book/6.png' %}" alt="Страница 5"><img data-gallery-source src="{% static 'book/7.png' %}" alt="Страница 6"><img data-gallery-source src="{% static 'book/8.png' %}" alt="Страница 7">
+        {% endif %}
+      </template>
+    </div>
+  </div>
+  <div class="free-copy book-free-copy">
+    <span class="tag" data-en="Children · Ages 4–8" data-ru="Дети · 4–8 лет">Дети · 4–8 лет</span>
+    <h3 id="kitten-book-title" data-en="Kittens' Garden Adventures" data-ru="{{ kitten_free_pack.title|default:'Приключения в саду котят' }}">{{ kitten_free_pack.title|default:"Приключения в саду котят" }}</h3>
+    <p data-en="Playful I-Spy puzzles, mazes, and creative activities invite children to explore the kittens' garden away from screens." data-ru="{{ kitten_free_pack.description }}">{{ kitten_free_pack.description|first_sentence }}</p>
+    <details class="book-info-details">
+      <summary data-en="Full description and book details" data-ru="Описание и характеристики книги">Описание и характеристики книги</summary>
+      <div class="book-details-content">
+        {% include 'store/partials/book_details_content.html' with book_key='kittens' description=kitten_free_pack.description details=kitten_free_pack.details %}
+      </div>
+    </details>
+    {% if kitten_free_pack and kitten_free_pack.pdf %}
+      <a class="button button-secondary book-download-button" href="{% url 'subscribe' kitten_free_pack.id %}" data-en="Download free PDF" data-ru="Скачать бесплатный PDF">Скачать бесплатный PDF</a>
+    {% else %}
+      <button class="button button-secondary book-download-button" type="button" disabled title="Загрузите PDF-файл книги в админке" data-en="Download free PDF" data-ru="Скачать бесплатный PDF">Скачать бесплатный PDF</button>
+    {% endif %}
+  </div>
+  <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
+    <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
+    <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
+    <img data-lightbox-image src="{% static 'book/1.png' %}" alt="Обложка книги «Приключения в саду котят»">
+    <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
+    <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 8</span>
+  </dialog>
+</article>

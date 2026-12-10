@@ -1,0 +1,95 @@
+{% extends 'store/base.html' %}
+{% block title %}Корзина | Puzzle Garden{% endblock %}
+{% block content %}
+<section class="account-page">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow" data-en="Your account" data-ru="Личный кабинет">Your account</span>
+    </div>
+    {% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="text-button" type="submit" data-en="Log out" data-ru="Выйти">Log out</button>
+    </form>{% endif %}
+  </div>
+
+  {% if last_order %}
+    <div class="empty-state order-success">
+      <span class="eyebrow" data-en="Order complete" data-ru="Заказ оформлен">Order complete</span>
+      <h1 data-en="Thank you for your order." data-ru="Спасибо за ваш заказ.">Thank you for your order.</h1>
+      <p data-en="Our operator will contact you shortly." data-ru="Вскоре наш оператор свяжется с вами.">Our operator will contact you shortly.</p>
+      {% if last_order_contact == 'whatsapp' %}<p data-en="We will contact you on WhatsApp." data-ru="Мы свяжемся с вами в WhatsApp.">Мы свяжемся с вами в WhatsApp.</p>{% else %}<p data-en="We will contact you by email." data-ru="Мы свяжемся с вами по электронной почте.">Мы свяжемся с вами по электронной почте.</p>{% endif %}
+      <strong data-en="Order number" data-ru="Номер заказа">Order number</strong>
+      <div class="order-number">№ {{ last_order }}</div>
+      <a class="button button-primary" href="{% url 'home' %}#books" data-en="Continue shopping" data-ru="Продолжить покупки">Continue shopping</a>
+    </div>
+  {% elif cart_items %}
+    <div class="cart-table-wrap">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th data-en="Product" data-ru="Товар">Product</th>
+            <th data-en="Quantity" data-ru="Количество">Quantity</th>
+            <th data-en="Price" data-ru="Цена">Price</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart_items %}
+          <tr>
+            <td>
+              <div class="cart-product">
+                {% if item.product.cover %}<img src="{{ item.product.cover.url }}" alt="{{ item.product.title }}">{% endif %}
+                <strong>
+                  {% if item.product.title == "Приключения в саду котят" %}
+                    <span data-en="Kittens' Garden Adventures" data-ru="{{ item.product.title }}">{{ item.product.title }}</span>
+                  {% elif item.product.title == "Логические дорожки: соединяй и считай" %}
+                    <span data-en="Logic Paths: Connect &amp; Count" data-ru="{{ item.product.title }}">{{ item.product.title }}</span>
+                  {% elif item.product.title == "Лабиринты в форме кошек" %}
+                    <span data-en="The Cat Shape Maze Book" data-ru="{{ item.product.title }}">{{ item.product.title }}</span>
+                  {% else %}
+                    <span data-en="{{ item.product.title }}" data-ru="{{ item.product.title }}">{{ item.product.title }}</span>
+                  {% endif %}
+                </strong>
+              </div>
+            </td>
+            <td>
+              <form class="quantity-form" method="post" action="{% url 'cart_quantity' item.product.id %}">
+                {% csrf_token %}
+                <input name="quantity" type="number" min="1" max="99" value="{{ item.quantity }}" aria-label="Quantity">
+                <button type="submit" data-en="Update" data-ru="Обновить">Update</button>
+              </form>
+            </td>
+            <td><strong>{{ item.line_total|floatformat:"2" }}{{ item.product.currency_symbol }}</strong></td>
+            <td><a class="cart-remove" href="{% url 'cart_remove' item.product.id %}" data-en="Remove" data-ru="Удалить">Remove</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-summary">
+      <div><span data-en="Total" data-ru="&#1048;&#1090;&#1086;&#1075;&#1086;">Total</span><strong>{% for total in cart_totals %}{{ total.total|floatformat:"2" }}{{ total.symbol }}{% if not forloop.last %}, {% endif %}{% endfor %}</strong></div>
+      <form method="post" action="{% url 'checkout' %}" class="checkout-form">
+        {% csrf_token %}
+        <fieldset class="checkout-contact-method">
+          <legend data-en="How should we contact you?" data-ru="Как с вами связаться?">Как с вами связаться?</legend>
+          <label><input type="radio" name="contact_method" value="email" data-order-contact checked> <span data-en="Email" data-ru="Электронная почта">Электронная почта</span></label>
+          <label><input type="radio" name="contact_method" value="whatsapp" data-order-contact> WhatsApp</label>
+        </fieldset>
+        <div class="checkout-whatsapp-field" data-contact-whatsapp hidden>
+          <label for="checkout-whatsapp" data-en="WhatsApp phone number (include country code)" data-ru="Номер WhatsApp с кодом страны">Номер WhatsApp с кодом страны</label>
+          <input id="checkout-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567" data-order-whatsapp>
+        </div>
+        <label for="checkout-email" data-en="Email for order confirmation" data-ru="Email для подтверждения заказа">Email для подтверждения заказа</label>
+        <input id="checkout-email" name="email" type="email" value="{{ user.email }}" autocomplete="email" placeholder="you@example.com" data-order-email required>
+        <button class="button button-primary" type="submit" data-en="Place order" data-ru="Оформить заказ">Оформить заказ</button>
+      </form>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h1 data-en="Your cart is empty." data-ru="Ваша корзина пуста.">Your cart is empty.</h1>
+      <a class="button button-primary" href="{% url 'home' %}#books" data-en="Browse books" data-ru="Посмотреть книги">Browse books</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

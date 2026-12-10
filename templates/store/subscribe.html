@@ -1,0 +1,19 @@
+{% extends 'store/base.html' %}
+{% block title %}Get {{ pack.title }} | Puzzle Garden{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <span class="eyebrow">Free printable</span>
+    <h1>{{ pack.title }}</h1>
+    <p>{{ pack.description }}</p>
+    {% if error %}<p class="form-error" role="alert">Please enter a valid email and agree to the mailing list.</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label class="check"><input type="checkbox" name="consent" required><span>I agree to receive the free pack and occasional emails about new puzzles. I can unsubscribe at any time.</span></label>
+      <button class="button button-primary" type="submit">Download Free PDF</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

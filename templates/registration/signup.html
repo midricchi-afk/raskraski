@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+{% block title %}Создать аккаунт | Puzzle Garden{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <span class="eyebrow" data-en="Join Puzzle Garden" data-ru="Присоединиться к Puzzle Garden">Join Puzzle Garden</span>
+    <h1 data-en="Create an account" data-ru="Создать аккаунт">Create an account</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button-primary" type="submit" data-en="Create account" data-ru="Создать аккаунт">Create account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

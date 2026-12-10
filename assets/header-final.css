@@ -1,0 +1,686 @@
+@font-face {
+  font-family: 'Kudry';
+  src: url('fonts/kudry_weird-headline.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Final isolated header layout */
+.site-header {
+  position: absolute !important;
+  z-index: 60 !important;
+  top: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  width: min(1180px, 100%) !important;
+  height: 112px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateX(-50%) !important;
+  display: block !important;
+  background: transparent !important;
+}
+
+.site-header .header-contacts,
+.site-header .language-switch,
+.site-header .menu-button,
+.site-header .header-actions {
+  position: absolute !important;
+  z-index: 65 !important;
+  top: 18px !important;
+}
+
+.site-header .header-contacts {
+  top: 174px !important;
+  right: calc(22px - 50vw + 50%) !important;
+  left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 28px !important;
+}
+
+body.home-page .site-header .header-contacts {
+  top: calc(clamp(220px, 28vw, 360px) - 52px) !important;
+}
+
+.site-header .header-contact-link {
+  width: 28px !important;
+  height: 28px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid #ead8df !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, #fff 0%, #fdecef 100%) !important;
+  color: #826d74 !important;
+  box-shadow:
+    0 7px 14px rgba(145,102,118,.16),
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -2px 4px rgba(210,164,177,.18) !important;
+  text-decoration: none !important;
+  transition: .2s ease;
+}
+
+.site-header .header-contact-link svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+  display: block !important;
+}
+
+.site-header .header-contact-link:hover {
+  color: #fff !important;
+  border-color: #c88ea0 !important;
+  background: linear-gradient(145deg, #dba9b6, #c88ea0) !important;
+  box-shadow: 0 5px 9px rgba(143,89,109,.28), inset 0 1px 1px rgba(255,255,255,.55) !important;
+}
+
+.site-header .language-switch {
+  right: calc(94px - 50vw + 50%) !important;
+  left: auto !important;
+  height: 28px !important;
+  padding: 0 !important;
+  gap: 2px !important;
+}
+
+.site-header .language-button {
+  height: 28px !important;
+  padding: 0 7px !important;
+}
+
+.site-header .menu-button {
+  right: calc(58px - 50vw + 50%) !important;
+  left: auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 9px !important;
+  gap: 3px !important;
+}
+
+.site-header .menu-button span {
+  width: 16px !important;
+  height: 2px !important;
+}
+
+.site-header .header-actions {
+  right: calc(22px - 50vw + 50%) !important;
+  left: auto !important;
+  height: 28px !important;
+  align-items: flex-start !important;
+}
+
+.site-header .cart-button {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+}
+
+.site-header .cart-button svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.site-header .nav {
+  position: absolute !important;
+  z-index: 90 !important;
+  top: 52px !important;
+  right: calc(22px - 50vw + 50%) !important;
+  left: auto !important;
+}
+
+.site-header .brand {
+  position: absolute !important;
+  z-index: 44 !important;
+  left: 57% !important;
+  top: 52px !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: max-content !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  font-family: 'Kudry', Georgia, serif !important;
+  font-size: 84px !important;
+}
+
+.brand-logo {
+  width: 88px !important;
+  height: 88px !important;
+  min-width: 88px !important;
+  min-height: 88px !important;
+  object-fit: contain !important;
+  display: block !important;
+  animation: logo-shine 4.8s ease-in-out infinite;
+}
+
+.site-header .brand-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: max-content !important;
+  line-height: 1.2 !important;
+  overflow: visible !important;
+  transform: translateX(20px) !important;
+}
+
+.site-header .brand-title {
+  display: inline-block !important;
+  transform: translate(30px, 30px) !important;
+  padding: 0 0 .10em !important;
+  overflow: visible !important;
+  line-height: 1.25 !important;
+  font-family: 'Kudry', Georgia, serif !important;
+  color: #8E6162 !important;
+  background: linear-gradient(110deg,#765052 0%,#b78f90 22%,#8E6162 44%,#e2caca 54%,#8E6162 68%,#765052 100%) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 3px 7px rgba(142,97,98,.18) !important;
+  animation: brand-metal 4.8s linear infinite;
+  transition: text-shadow .25s, transform .25s, filter .25s;
+}
+
+.site-header .brand-tagline {
+  display: block !important;
+  margin-top: 28px !important;
+  margin-left: 0 !important;
+  align-self: flex-end !important;
+  width: 50% !important;
+  text-align: right !important;
+  transform: translateX(30px) !important;
+  color: #725e5c !important;
+  font-family: 'Eugusto', Georgia, serif !important;
+  font-size: 15px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .035em !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 3px rgba(255,255,255,.75) !important;
+}
+
+.site-header .brand:hover .brand-title {
+  transform: translate(30px, 30px) !important;
+  filter: brightness(1.08);
+  text-shadow: 0 2px 0 rgba(117,79,80,.16),0 5px 7px rgba(142,97,98,.30),0 9px 16px rgba(142,97,98,.22);
+}
+
+.site-header .brand:hover .brand-logo {
+  transform: translateY(-1px) scale(1.04);
+  filter: brightness(1.08) drop-shadow(0 6px 8px rgba(142,97,98,.28));
+}
+
+@keyframes brand-metal {
+  0% { background-position: 200% 0; }
+  100% { background-position: -20% 0; }
+}
+
+@keyframes logo-shine {
+  0%,100% { filter: brightness(1) drop-shadow(0 3px 4px rgba(142,97,98,.16)); }
+  50% { filter: brightness(1.10) drop-shadow(0 5px 7px rgba(142,97,98,.28)); }
+}
+
+/* Cursor water effect */
+.header-banner {
+  position: relative !important;
+  isolation: isolate;
+}
+
+.header-banner > img {
+  position: relative;
+  z-index: 1;
+}
+
+.water-shimmer,
+.water-ripple-layer {
+  position: absolute !important;
+  z-index: 3 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.water-shimmer {
+  background:
+    radial-gradient(circle at 22% 38%, rgba(255,255,255,.40), transparent 12%),
+    radial-gradient(circle at 74% 30%, rgba(255,255,255,.26), transparent 14%),
+    linear-gradient(115deg, transparent 20%, rgba(255,255,255,.22) 43%, transparent 60%) !important;
+  background-size: 180% 100%,180% 100%,150% 100% !important;
+  mix-blend-mode: screen;
+  animation: water-shimmer 8s ease-in-out infinite alternate;
+}
+
+.water-ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid rgba(255,255,255,.92);
+  border-radius: 50%;
+  background: rgba(255,255,255,.10);
+  box-shadow: 0 0 14px rgba(255,255,255,.65), inset 0 0 10px rgba(255,255,255,.38);
+  transform: scale(.2);
+  animation: ripple-out 1.8s cubic-bezier(.18,.55,.32,1) forwards;
+}
+
+@keyframes ripple-out {
+  0% { opacity: .28; transform: scale(.2); }
+  45% { opacity: .14; }
+  100% { opacity: 0; transform: scale(5); }
+}
+
+@keyframes water-shimmer {
+  0% { background-position: 0 20%,100% 10%,-30% 0; opacity:.30; }
+  50% { opacity:.58; }
+  100% { background-position: 80% 38%,20% 30%,130% 0; opacity:.36; }
+}
+
+/* Floating peony above the banner */
+.wind-peony {
+  position: absolute !important;
+  z-index: 4 !important;
+  width: clamp(150px, 22vw, 280px) !important;
+  height: auto !important;
+  left: 8% !important;
+  top: 56% !important;
+  transform-origin: 50% 82% !important;
+  transform: rotate(0deg);
+  animation: peony-pendulum-final 8.4s cubic-bezier(.45,.05,.55,.95) infinite !important;
+}
+
+@keyframes peony-pendulum-final {
+  0%,100% { transform: translateX(0) rotate(-2deg); }
+  25% { transform: translateX(-3px) rotate(-4deg); }
+  50% { transform: translateX(0) rotate(0deg); }
+  75% { transform: translateX(3px) rotate(4deg); }
+}
+
+.header-banner:hover .wind-peony {
+  animation-duration: 16s !important;
+}
+
+/* Additional header decorations */
+.header-snail,
+.header-leaf,
+.header-puzzle-piece,
+.wind-peony {
+  position: absolute !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  user-select: none;
+}
+
+.header-snail {
+  z-index: 9 !important;
+  width: 42px !important;
+  height: auto !important;
+  left: 3%;
+  bottom: -2px !important;
+  opacity: 1 !important;
+  transform: scaleX(1);
+  filter: drop-shadow(0 4px 4px rgba(142,97,98,.18)) !important;
+  animation:
+    snail-edge-final 110s linear infinite,
+    snail-breathe 4.2s ease-in-out infinite !important;
+}
+
+.header-snail.snail-click-fast {
+  animation:
+    snail-edge-fast 32s linear 1,
+    snail-breathe 4.2s ease-in-out infinite !important;
+}
+
+@keyframes snail-edge-final {
+  0% { left: 3%; }
+  100% { left: calc(100% - 50px); }
+}
+
+@keyframes snail-edge-fast {
+  0% { left: 3%; }
+  100% { left: calc(100% - 50px); }
+}
+
+@keyframes snail-breathe {
+  0%,100% { width: 42px; }
+  50% { width: 46px; }
+}
+
+.header-leaf {
+  width: clamp(220px, 21vw, 280px) !important;
+  height: auto !important;
+  left: -175px !important;
+  top: auto !important;
+  bottom: -48px !important;
+  transform: scaleX(-1) rotate(-14deg);
+  transform-origin: 76% 82% !important;
+  z-index: 8 !important;
+  filter: drop-shadow(0 10px 14px rgba(142,97,98,.16)) !important;
+  animation: leaf-wind-large 9.6s cubic-bezier(.45,.05,.55,.95) infinite !important;
+}
+
+.header-puzzle-piece {
+  width: clamp(46px, 6vw, 78px) !important;
+  height: auto !important;
+  right: 17% !important;
+  top: 9% !important;
+  transform: rotate(5deg);
+  filter: drop-shadow(0 5px 7px rgba(142,97,98,.10));
+  animation: puzzle-sway 6.4s ease-in-out infinite;
+}
+
+/* Visible, guaranteed banner decorations */
+.header-banner .wind-peony {
+  position: absolute !important;
+  z-index: 12 !important;
+  width: clamp(150px, 22vw, 280px) !important;
+  height: auto !important;
+  left: 8% !important;
+  top: 56% !important;
+  transform-origin: 50% 82% !important;
+  transform: translateX(0) rotate(-2deg);
+  animation: final-peony-sway 16s cubic-bezier(.45,.05,.55,.95) infinite !important;
+  pointer-events: none !important;
+}
+
+.header-banner .header-leaf {
+  position: absolute !important;
+  z-index: 14 !important;
+  width: clamp(295px, 31vw, 410px) !important;
+  height: auto !important;
+  /* list.png has wide transparent margins: offset the file so the leaf itself
+     grows from the banner's left corner. */
+  left: clamp(-230px, -18vw, -155px) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: -110px !important;
+  transform: rotate(18deg);
+  transform-origin: 50% 82% !important;
+  animation: final-leaf-sway 16s ease-in-out infinite !important;
+  pointer-events: none !important;
+  filter: drop-shadow(7px 10px 9px rgba(45,62,43,.45)) !important;
+}
+
+.header-banner .header-leaf-secondary {
+  position: absolute !important;
+  z-index: 15 !important;
+  width: clamp(160px, 18vw, 240px) !important;
+  height: auto !important;
+  left: calc(clamp(-210px, -15vw, -125px) + 130px) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: -87px !important;
+  transform: rotate(-7deg);
+  transform-origin: 28% 83% !important;
+  animation: secondary-leaf-sway 18s ease-in-out infinite !important;
+  filter: drop-shadow(0 7px 10px rgba(45,62,43,.32)) !important;
+  pointer-events: none !important;
+}
+
+.header-banner .header-snail {
+  position: absolute !important;
+  z-index: 28 !important;
+  display: block !important;
+  width: 76px !important;
+  height: auto !important;
+  left: 18%;
+  top: auto !important;
+  right: auto !important;
+  bottom: -25px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1);
+  transform-origin: center bottom !important;
+  filter: drop-shadow(0 7px 5px rgba(82,59,47,.38))
+          drop-shadow(0 0 8px rgba(255,211,126,.82))
+          drop-shadow(0 0 15px rgba(245,157,192,.58));
+  animation: final-snail-edge 160s linear infinite,
+             final-snail-breathe 5.2s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+
+.header-banner .header-snail.snail-click-fast {
+  animation: final-snail-fast 32s linear 1,
+             final-snail-breathe 5.2s ease-in-out infinite !important;
+}
+
+.header-banner .header-puzzle-piece {
+  position: absolute !important;
+  z-index: 25 !important;
+  width: clamp(46px, 6vw, 78px) !important;
+  height: auto !important;
+  right: 17% !important;
+  top: 9% !important;
+  transform: rotate(5deg);
+  animation: final-puzzle-sway 10s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+
+.header-banner .snail-ground-shadow {
+  position: absolute !important;
+  z-index: 17 !important;
+  left: calc(18% + 4px);
+  bottom: -1px !important;
+  width: 68px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse, rgba(48,38,37,.72) 0%, rgba(75,55,51,.46) 48%, rgba(75,55,51,0) 78%) !important;
+  filter: blur(1.5px);
+  pointer-events: none !important;
+}
+
+/* A replacement banner uses only the static snail and water effects. */
+.header-banner-custom .custom-header-snail {
+  position: absolute !important;
+  z-index: 28 !important;
+  display: block !important;
+  width: 76px !important;
+  height: auto !important;
+  left: 18% !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: -25px !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+
+.header-banner .snail-welcome {
+  position: absolute !important;
+  z-index: 30 !important;
+  top: 0;
+  left: 18%;
+  max-width: calc(100% - 24px);
+  padding: 7px 13px;
+  border: 1px solid rgba(230,184,121,.78);
+  border-radius: 16px;
+  background: rgba(255,252,239,.96);
+  box-shadow: 0 4px 14px rgba(73,49,50,.22), 0 0 13px rgba(255,217,148,.42);
+  color: #765052;
+  font: 600 14px/1.25 Arial, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 5px) scale(.96);
+  transition: opacity .5s ease, transform .5s ease, visibility .5s;
+  pointer-events: none;
+}
+
+.header-banner .snail-welcome.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@keyframes final-peony-sway {
+  0%,100% { transform: translateX(0) rotate(-5deg); }
+  25% { transform: translateX(-8px) rotate(-8deg); }
+  50% { transform: translateX(0) rotate(0deg); }
+  75% { transform: translateX(8px) rotate(6deg); }
+}
+
+@keyframes secondary-leaf-sway {
+  0%,100% { transform: rotate(-7deg) translateY(0); }
+  25% { transform: rotate(-3deg) translateY(-4px); }
+  50% { transform: rotate(-8deg) translateY(2px); }
+  75% { transform: rotate(-4deg) translateY(-2px); }
+}
+
+@keyframes final-leaf-sway {
+  0%,100% { transform: translateY(0) rotate(18deg); }
+  25% { transform: translateY(-6px) rotate(22deg); }
+  50% { transform: translateY(2px) rotate(16deg); }
+  75% { transform: translateY(-4px) rotate(20deg); }
+}
+
+@keyframes final-snail-edge {
+  0% { left: 18%; }
+  100% { left: calc(100% - 48px); }
+}
+
+@keyframes final-snail-fast {
+  0% { left: 18%; }
+  100% { left: calc(100% - 48px); }
+}
+
+@keyframes final-snail-breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.10); }
+}
+
+@keyframes final-puzzle-sway {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    height: 92px !important;
+  }
+
+  .site-header .brand {
+    top: 60px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-size: clamp(40px, 9vw, 52px) !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+
+  .site-header .brand-logo {
+    width: clamp(38px, 10vw, 52px) !important;
+    height: clamp(38px, 10vw, 52px) !important;
+    min-width: clamp(38px, 10vw, 52px) !important;
+    min-height: clamp(38px, 10vw, 52px) !important;
+  }
+
+  .site-header .brand-title {
+    font-size: clamp(40px, 9vw, 52px) !important;
+    transform: translateX(50px) !important;
+  }
+  .site-header .brand-copy {
+    align-items: center !important;
+    transform: none !important;
+  }
+  .site-header .brand-tagline {
+    margin-top: 8px !important;
+    margin-left: 0 !important;
+    transform: none !important;
+    align-self: center !important;
+    font-size: 12px !important;
+  }
+
+  .site-header .menu-button {
+    display: flex !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+
+  .site-header .nav {
+    display: none !important;
+    position: absolute !important;
+    z-index: 90 !important;
+    top: 50px !important;
+    right: 16px !important;
+    left: auto !important;
+    width: min(270px, calc(100vw - 32px)) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    padding: 12px !important;
+    border: 1px solid #eadfe3 !important;
+    border-radius: 16px !important;
+    background: rgba(255, 253, 248, .98) !important;
+    box-shadow: 0 18px 38px rgba(83, 66, 74, .20) !important;
+  }
+
+  .site-header .nav.is-open { display: flex !important; }
+
+  .site-header .nav a {
+    display: block !important;
+    padding: 12px 10px !important;
+    border-radius: 10px !important;
+  }
+
+  .site-header .header-contacts { right: 16px !important; left: auto !important; top: 170px !important; gap: 6px !important; height: 28px !important; }
+  body.home-page .site-header .header-contacts { top: 178px !important; }
+  .site-header .language-switch { right: 88px !important; top: 14px !important; height: 28px !important; padding: 0 !important; }
+  .site-header .menu-button { right: 52px !important; top: 14px !important; }
+  .site-header .header-actions { right: 16px !important; top: 14px !important; height: 28px !important; align-items: flex-start !important; }
+
+  .header-leaf {
+    width: clamp(220px, 52vw, 300px) !important;
+    left: clamp(-180px, -30vw, -105px) !important;
+    bottom: -82px !important;
+  }
+
+  .header-banner .header-leaf-secondary {
+    width: clamp(155px, 38vw, 205px) !important;
+    left: calc(clamp(-165px, -42vw, -95px) + 130px) !important;
+    bottom: -75px !important;
+  }
+
+  .header-snail {
+    width: 62px !important;
+  }
+
+  .header-banner .snail-welcome {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  @keyframes snail-breathe {
+    0%,100% { width: 34px; }
+    50% { width: 37px; }
+  }
+
+  .wind-peony {
+    width: 138px !important;
+  }
+
+  .header-puzzle-piece {
+    width: 52px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header .brand {
+    transform: translateX(-50%) !important;
+  }
+
+  .site-header .brand-title { transform: translateX(50px) !important; }
+}
+
+@media (max-width: 360px) {
+  .site-header .brand {
+    transform: translateX(-50%) !important;
+  }
+
+  .site-header .brand-title { transform: translateX(50px) !important; }
+}

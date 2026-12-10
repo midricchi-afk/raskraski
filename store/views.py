@@ -1,0 +1,263 @@
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+from django.http import FileResponse, Http404
+from django.core.mail import send_mail
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.shortcuts import get_object_or_404, redirect, render
+from django.db.models import Q
+from decimal import Decimal
+import re
+
+from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, Product, Purchase, Subscriber
+
+
+def home(request):
+    free_packs = FreePack.objects.filter(is_active=True)
+    kitten_free_pack = free_packs.filter(
+        Q(title__icontains="kitten") | Q(title__icontains="котят")
+    ).first()
+    kitten_product = Product.objects.filter(
+        Q(title__icontains="kittens") | Q(title__icontains="котят"),
+        is_active=True,
+    ).first()
+    kitten_free_pack = free_packs.filter(audience__icontains="4–8").first() or kitten_free_pack
+    kitten_product = Product.objects.filter(audience__icontains="4–8", is_active=True).first() or kitten_product
+    logic_paths_free_pack = free_packs.filter(audience__icontains="3–5").first()
+    logic_paths_product = Product.objects.filter(audience__icontains="3–5", is_active=True).first()
+    cat_shape_product = Product.objects.filter(audience__icontains="продвинутый", is_active=True).first()
+    cat_shape_free_pack = free_packs.filter(audience__icontains="продвинутый").first()
+    if kitten_free_pack:
+        free_packs = free_packs.exclude(pk=kitten_free_pack.pk)
+    if logic_paths_free_pack:
+        free_packs = free_packs.exclude(pk=logic_paths_free_pack.pk)
+    if cat_shape_free_pack:
+        free_packs = free_packs.exclude(pk=cat_shape_free_pack.pk)
+
+    return render(request, "store/home.html", {
+        "free_packs": free_packs,
+        "kitten_free_pack": kitten_free_pack,
+        "kitten_product": kitten_product,
+        "logic_paths_free_pack": logic_paths_free_pack,
+        "logic_paths_product": logic_paths_product,
+        "cat_shape_product": cat_shape_product,
+        "cat_shape_free_pack": cat_shape_free_pack,
+        "products": Product.objects.filter(is_active=True),
+        "articles": Article.objects.filter(published=True)[:3],
+        "homepage_visuals": HomepageVisuals.objects.first(),
+    })
+
+
+def subscribe(request, pack_id):
+    pack = get_object_or_404(FreePack, id=pack_id, is_active=True)
+    if request.method == "POST":
+        email = request.POST.get("email", "").strip().lower()
+        consent = request.POST.get("consent") == "on"
+        if email and consent:
+            Subscriber.objects.get_or_create(email=email, defaults={"consent": True, "pack": pack})
+            if pack.pdf:
+                return FileResponse(pack.pdf.open("rb"), as_attachment=True, filename=f"{pack.title}.pdf")
+    return render(request, "store/subscribe.html", {"pack": pack, "error": request.method == "POST"})
+
+
+def article_detail(request, slug):
+    article = get_object_or_404(Article, slug=slug, published=True)
+    return render(request, "store/article.html", {"article": article})
+
+
+def privacy_policy(request):
+    return render(request, "store/privacy.html")
+
+
+def terms_of_use(request):
+    return render(request, "store/terms.html")
+
+
+def signup(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("account")
+    else:
+        form = UserCreationForm()
+    return render(request, "registration/signup.html", {"form": form})
+
+
+def account(request):
+    purchases = (
+        Purchase.objects.filter(user=request.user).select_related("product")
+        if request.user.is_authenticated else Purchase.objects.none()
+    )
+    cart = get_cart(request)
+    cart_items = []
+    cart_total = Decimal('0')
+    totals_by_currency = {}
+
+    for product_id, quantity in cart.items():
+        product = Product.objects.filter(id=int(product_id), is_active=True).first()
+        if not product:
+            continue
+        quantity = max(1, int(quantity))
+        line_total = product.price * quantity
+        cart_total += line_total
+        cart_items.append({"product": product, "quantity": quantity, "line_total": line_total})
+        totals_by_currency[product.currency] = totals_by_currency.get(product.currency, Decimal('0')) + line_total
+
+    return render(request, "store/account.html", {
+        "purchases": purchases,
+        "cart_items": cart_items,
+        "cart_total": cart_total,
+        "cart_totals": [{"total": amount, "symbol": "$" if currency == "USD" else "\u20ac"} for currency, amount in totals_by_currency.items()],
+        "last_order": request.session.pop('last_order', None),
+        "last_order_contact": request.session.pop('last_order_contact', None),
+    })
+
+
+@login_required
+def download_product(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    if not Purchase.objects.filter(user=request.user, product=product).exists():
+        raise Http404
+    if not product.pdf:
+        raise Http404
+    return FileResponse(product.pdf.open("rb"), as_attachment=True, filename=f"{product.title}.pdf")
+
+
+def get_cart(request):
+    return request.session.setdefault('cart', {})
+
+
+def add_to_cart(request, product_id):
+    product = get_object_or_404(Product, id=product_id, is_active=True)
+    cart = get_cart(request)
+    current_ids = [int(item_id) for item_id in cart if item_id.isdigit()]
+    current_currencies = set(Product.objects.filter(id__in=current_ids, is_active=True).values_list('currency', flat=True))
+    if current_currencies and product.currency not in current_currencies:
+        messages.error(request, "Your cart can contain products priced in one currency at a time.")
+        return redirect('account')
+    key = str(product.id)
+    cart[key] = int(cart.get(key, 0)) + 1
+    request.session.modified = True
+    return redirect('account')
+
+
+def cart_remove(request, product_id):
+    cart = get_cart(request)
+    cart.pop(str(product_id), None)
+    request.session.modified = True
+    return redirect('account')
+
+
+def cart_quantity(request, product_id):
+    if request.method == 'POST':
+        quantity = max(1, min(99, int(request.POST.get('quantity', 1))))
+        cart = get_cart(request)
+        cart[str(product_id)] = quantity
+        request.session.modified = True
+    return redirect('account')
+
+
+def checkout(request):
+    cart = get_cart(request)
+    if not cart:
+        return redirect('account')
+
+    if request.method == 'POST':
+        customer_email = request.POST.get('email', '').strip()
+        contact_method = request.POST.get('contact_method', '').strip().lower()
+        whatsapp_input = request.POST.get('whatsapp', '').strip()
+        items = []
+        total = Decimal('0')
+
+        if contact_method not in {'email', 'whatsapp'}:
+            messages.error(request, "Выберите способ связи: электронная почта или WhatsApp.")
+            return redirect('account')
+
+        for product_id, quantity in cart.items():
+            product = get_object_or_404(Product, id=int(product_id), is_active=True)
+            quantity = max(1, int(quantity))
+            line_total = product.price * quantity
+            total += line_total
+            items.append((product, quantity, line_total))
+
+        currencies = {product.currency for product, _, _ in items}
+        if len(currencies) > 1:
+            messages.error(request, "Your cart can contain products priced in one currency at a time.")
+            return redirect('account')
+        currency = items[0][0].currency
+        currency_symbol = items[0][0].currency_symbol
+
+        if request.user.is_authenticated:
+            if customer_email:
+                request.user.email = customer_email
+                request.user.save(update_fields=['email'])
+            customer_email = customer_email or request.user.email
+
+        whatsapp_number = ''
+        if contact_method == 'email':
+            if not customer_email:
+                messages.error(request, "Укажите адрес электронной почты для связи.")
+                return redirect('account')
+            try:
+                validate_email(customer_email)
+            except ValidationError:
+                messages.error(request, "Проверьте адрес электронной почты.")
+                return redirect('account')
+        else:
+            digits = re.sub(r'\D', '', whatsapp_input)
+            if not 8 <= len(digits) <= 15:
+                messages.error(request, "Укажите корректный номер WhatsApp с кодом страны.")
+                return redirect('account')
+            whatsapp_number = ('+' if whatsapp_input.startswith('+') else '') + digits
+
+        order = Order.objects.create(
+            user=request.user if request.user.is_authenticated else None,
+            email=customer_email,
+            contact_method=contact_method,
+            whatsapp=whatsapp_number,
+            total=total,
+            currency=currency,
+        )
+
+        contact_details = f"Email: {customer_email}" if contact_method == 'email' else f"WhatsApp: {whatsapp_number}"
+        order_lines = [f"Contact method: {contact_method}", f"Customer contact: {contact_details}"]
+        for product, quantity, line_total in items:
+            OrderItem.objects.create(order=order, product=product, quantity=quantity, price=product.price)
+            order_lines.append(f"{product.title} | {quantity} pcs | {line_total:.2f} {product.currency_symbol}")
+
+        order_message = (
+            f"Новый заказ №{order.id}\n"
+            f"Email клиента: {customer_email or 'не указан'}\n"
+            f"Total: {total:.2f} {currency_symbol}\n\n"
+            + "\n".join(order_lines)
+        )
+
+        send_mail(
+            f"Новый заказ №{order.id} — Puzzle Garden",
+            order_message,
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.STORE_EMAIL],
+            fail_silently=True,
+        )
+
+        if customer_email and contact_method == 'email':
+            send_mail(
+                f"Puzzle Garden — ваш заказ №{order.id}",
+                f"Спасибо за ваш заказ №{order.id}.\nВскоре наш оператор свяжется с вами.",
+                settings.DEFAULT_FROM_EMAIL,
+                [customer_email],
+                fail_silently=True,
+            )
+
+        request.session['cart'] = {}
+        request.session['last_order'] = order.id
+        request.session['last_order_contact'] = contact_method
+        request.session.modified = True
+        return redirect('account')
+
+    return redirect('account')
