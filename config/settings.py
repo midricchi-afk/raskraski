@@ -46,7 +46,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
+    'django.middleware.security.SecurityMiddleware', 'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -158,3 +158,5 @@ STORE_NAME = 'Магазин'
 STORE_ADDRESS = 'г. Москва, ул. Примерная, д. 1'
 STORE_PHONE = '+7 (495) 123-45-67'
 STORE_EMAIL = 'info@example.com'
+
+STATIC_ROOT = '/app/staticfiles'
