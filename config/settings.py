@@ -27,7 +27,6 @@ SECRET_KEY = 'django-insecure-t74i^k3huh*6qj(_mi2fs*b-v+4kx+cnl==tc56#7)=8r$dcc$
 DEBUG = True
 
 ALLOWED_HOSTS = ['puzzlegardenpro.com', 'www.puzzlegardenpro.com', 'localhost', '127.0.0.1'] + [f'172.18.0.{i}' for i in range(1, 50)] + [f'172.18.0.{i}:8000' for i in range(1, 50)]
-]
 
 
 # Application definition
@@ -40,7 +39,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'store',
-]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware', 'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -50,7 +48,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-]
 
 ROOT_URLCONF = 'config.urls'
 
@@ -67,7 +64,6 @@ TEMPLATES = [
             ],
         },
     },
-]
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
@@ -99,7 +95,6 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
-]
 
 
 # Internationalization
