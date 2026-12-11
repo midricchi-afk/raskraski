@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-t74i^k3huh*6qj(_mi2fs*b-v+4kx+cnl==tc56#7)=8r$dcc$
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['puzzlegardenpro.com', 'www.puzzlegardenpro.com', '172.18.0.4', '172.18.0.4:8000', '172.18.0.5', '172.18.0.5:8000', '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['puzzlegardenpro.com', 'www.puzzlegardenpro.com', 'localhost', '127.0.0.1'] + [f'172.18.0.{i}' for i in range(1, 21)] + [f'172.18.0.{i}:8000' for i in range(1, 21)]
 ]
 
 
