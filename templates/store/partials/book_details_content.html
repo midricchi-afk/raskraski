@@ -34,51 +34,51 @@
       </div>
     </section>
   {% elif book_key == 'logic' %}
-    <p>Fun activities help children ages 3&ndash;5 learn early counting and logic by connecting bright fruits, vegetables, and shapes in the right order.</p>
+    <p>Help your child learn early counting and logic by connecting colorful fruits, vegetables, and shapes in the right order.</p>
     <section class="book-detail-section">
       <h4>About the Author</h4>
-      <div>Author &amp; Illustrator: Claire Freeman</div>
+      <div>Author and Illustrator: Valeriia Samodelko</div>
     </section>
     <section class="book-detail-section">
       <h4>What's Inside</h4>
       <div>
-        Step-by-step logic paths: visual puzzles where children follow a number sequence (1 &rarr; 2 &rarr; 3 &rarr; 4) and pattern clues to connect matching objects.<br><br>
-        Bright illustrations: hand-drawn fruits, vegetables, and shapes &mdash; raspberries, lemons, strawberries, carrots, mushrooms, and more &mdash; that help expand vocabulary.<br><br>
-        Gentle progression: the book starts with simple visual connections and gradually moves on to multi-step paths.
+        Step-by-step logic paths: visual activities where children follow number sequences (1 &rarr; 2 &rarr; 3 &rarr; 4) and pattern clues to connect matching objects.<br><br>
+        Bright illustrations: hand-drawn fruits, vegetables, and shapes &mdash; raspberries, lemons, strawberries, carrots, mushrooms, and more. They help expand vocabulary.<br><br>
+        Gradual progression: the book starts with simple, clear connections and gradually moves on to multi-step paths.
       </div>
     </section>
     <section class="book-detail-section">
-      <h4>For Parents</h4>
+      <h4>Guide for Parents</h4>
       <div>
-        Designed for ages 3&ndash;5: large 8.5 &times; 11 inch pages and big elements are ideal for crayons and colored pencils.<br><br>
-        Early math &amp; logic foundation: introduces numbers, ordinal counting, visual search, and cause-and-effect connections.<br><br>
-        Screen-free learning: easy to take on trips, to restaurants, to preschool prep, or to use at home.<br><br>
-        Hand-drawn art without AI: every drawing is created by hand by artist Claire Freeman.
+        Designed for ages 3&ndash;5: large 8.5 &times; 11 inch (21.6 &times; 28 cm) pages and big elements are ideal for crayons and colored pencils.<br><br>
+        Early math and logic: activities introduce numbers, sequential counting, visual scanning, and cause-and-effect relationships.<br><br>
+        Screen-free activities: convenient to take on road trips, to restaurants, preschool, or use at home.<br><br>
+        Original artwork without AI: all illustrations are hand-created by artist Valeriia Samodelko.
       </div>
     </section>
     <section class="book-detail-section">
-      <h4>Specifications</h4>
+      <h4>Book Details</h4>
       <div>
         Title: Logic Paths: Connect &amp; Count<br>
-        Author &amp; Illustrator: Claire Freeman<br>
-        Ages: 3&ndash;5 years<br>
-        Format: full-color paperback<br>
-        Size: 8.5 &times; 11 inches<br>
-        Page count: to be confirmed<br>
-        Illustrations: original hand-drawn artwork, no AI
+        Author and Illustrator: Valeriia Samodelko<br>
+        Age Range: 3&ndash;5 years<br>
+        Format: Full-color paperback<br>
+        Size: 8.5 &times; 11 inches (21.6 &times; 28 cm)<br>
+        Page Count: TBD<br>
+        Illustrations: Original hand-drawn graphics without AI
       </div>
     </section>
     <section class="book-detail-section">
       <h4>Frequently Asked Questions</h4>
       <div>
-        What age is this book designed for?<br>
+        What age is this book for?<br>
         For children ages 3&ndash;5 who are beginning to explore numbers and logic games.<br><br>
         What is best to draw with in the book?<br>
         Crayons, colored pencils, or regular pencils work great.<br><br>
         What skills do the activities develop?<br>
-        Early counting, understanding sequences, logical thinking, visual perception, and fine motor skills.<br><br>
+        Early counting, sequence understanding, logical thinking, visual perception, and fine motor skills.<br><br>
         Was AI used to create the illustrations?<br>
-        No, all drawings are hand-drawn by Claire Freeman.
+        No, all drawings are hand-created by Valeriia Samodelko.
       </div>
     </section>
   {% elif book_key == 'cat_maze' %}
@@ -131,11 +131,61 @@
 </div>
 
 <div data-lang-block="ru">
-  <p>{{ description }}</p>
-  {% for section in details|book_sections %}
-  <section class="book-detail-section">
-    <h4>{{ section.title }}</h4>
-    <div>{{ section.body|linebreaksbr }}</div>
-  </section>
-  {% endfor %}
+  {% if book_key == 'logic' %}
+    <p>Помогите ребёнку освоить ранний счёт и логику, соединяя яркие фрукты, овощи и фигуры в правильном порядке.</p>
+    <section class="book-detail-section">
+      <h4>Об авторе</h4>
+      <div>Автор и иллюстратор: Валерия Самоделко (Valeriia Samodelko)</div>
+    </section>
+    <section class="book-detail-section">
+      <h4>Что внутри книги</h4>
+      <div>
+        Пошаговые логические дорожки: визуальные задания, в которых дети следуют числовой последовательности (1 &rarr; 2 &rarr; 3 &rarr; 4) и подсказкам-узорам, чтобы соединять подходящие объекты.<br><br>
+        Яркие иллюстрации: нарисованные вручную фрукты, овощи и фигуры &mdash; малина, лимоны, клубника, морковь, грибы и многое другое. Они помогают расширять словарный запас.<br><br>
+        Плавное усложнение: книга начинается с простых, понятных соединений и постепенно переходит к многошаговым дорожкам.
+      </div>
+    </section>
+    <section class="book-detail-section">
+      <h4>Руководство для родителей</h4>
+      <div>
+        Продумано для возраста 3&ndash;5 лет: большие страницы 8,5 &times; 11 дюймов (21,6 &times; 28 см) и крупные элементы идеально подходят для восковых мелков и цветных карандашей.<br><br>
+        Ранняя математика и логика: задания знакомят с числами, последовательным счётом, зрительным поиском и причинно-следственными связями.<br><br>
+        Занятия без экрана: удобно брать в поездки, в рестораны, в детский сад или заниматься дома.<br><br>
+        Авторские рисунки без ИИ: все иллюстрации созданы вручную художницей Валерией Самоделко.
+      </div>
+    </section>
+    <section class="book-detail-section">
+      <h4>Характеристики книги</h4>
+      <div>
+        Название: Logic Paths: Connect &amp; Count<br>
+        Автор и иллюстратор: Валерия Самоделко (Valeriia Samodelko)<br>
+        Возраст: 3&ndash;5 лет<br>
+        Формат: полноцветная книга в мягкой обложке<br>
+        Размер: 8,5 &times; 11 дюймов (21,6 &times; 28 см)<br>
+        Количество страниц: уточняется<br>
+        Иллюстрации: оригинальная ручная графика без использования ИИ
+      </div>
+    </section>
+    <section class="book-detail-section">
+      <h4>Частые вопросы</h4>
+      <div>
+        Для какого возраста эта книга?<br>
+        Для детей 3&ndash;5 лет, которые только начинают знакомиться с числами и логическими играми.<br><br>
+        Чем лучше рисовать в книге?<br>
+        Отлично подойдут восковые мелки, цветные или обычные карандаши.<br><br>
+        Какие навыки развивают задания?<br>
+        Ранний счёт, понимание последовательностей, логическое мышление, зрительное восприятие и мелкую моторику.<br><br>
+        Использовался ли ИИ при создании иллюстраций?<br>
+        Нет, все рисунки созданы вручную Валерией Самоделко.
+      </div>
+    </section>
+  {% else %}
+    <p>{{ description }}</p>
+    {% for section in details|book_sections %}
+    <section class="book-detail-section">
+      <h4>{{ section.title }}</h4>
+      <div>{{ section.body|linebreaksbr }}</div>
+    </section>
+    {% endfor %}
+  {% endif %}
 </div>
