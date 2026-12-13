@@ -10,6 +10,7 @@ from django.core.validators import validate_email
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 from decimal import Decimal
+import io
 import re
 
 from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, Product, Purchase, Subscriber
@@ -86,6 +87,9 @@ def subscribe(request, pack_id):
         consent = request.POST.get("consent") == "on"
         if email and consent:
             Subscriber.objects.get_or_create(email=email, defaults={"consent": True, "pack": pack})
+            if pack.pdf_data:
+                filename = pack.pdf_filename or f"{pack.title}.pdf"
+                return FileResponse(io.BytesIO(bytes(pack.pdf_data)), as_attachment=True, filename=filename)
             if pack.pdf:
                 return FileResponse(pack.pdf.open("rb"), as_attachment=True, filename=f"{pack.title}.pdf")
     return render(request, "store/subscribe.html", {"pack": pack, "error": request.method == "POST"})

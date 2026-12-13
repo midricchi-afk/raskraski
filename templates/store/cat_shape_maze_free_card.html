@@ -39,7 +39,7 @@
         {% include 'store/partials/book_details_content.html' with book_key='cat_maze' description=cat_shape_free_pack.description details=cat_shape_free_pack.details %}
       </div>
     </details>
-    {% if cat_shape_free_pack and cat_shape_free_pack.pdf %}
+    {% if cat_shape_free_pack and cat_shape_free_pack.has_pdf_file %}
       <a class="button button-secondary book-download-button" href="{% url 'subscribe' cat_shape_free_pack.id %}" data-en="Download free PDF" data-ru="Скачать бесплатный PDF">Скачать бесплатный PDF</a>
     {% else %}
       <button class="button button-secondary book-download-button" type="button" disabled title="Загрузите PDF-файл книги в админке" data-en="Download free PDF" data-ru="Скачать бесплатный PDF">Скачать бесплатный PDF</button>

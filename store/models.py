@@ -53,7 +53,13 @@ class FreePack(models.Model):
     details = models.TextField('\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f', blank=True)
     cover = models.ImageField('\u0424\u043e\u0442\u043e \u043e\u0431\u043b\u043e\u0436\u043a\u0438', upload_to="free-packs", blank=True)
     pdf = models.FileField('PDF-\u0444\u0430\u0439\u043b \u0434\u043b\u044f \u0441\u043a\u0430\u0447\u0438\u0432\u0430\u043d\u0438\u044f', upload_to="free-pdfs", blank=True)
+    pdf_data = models.BinaryField(blank=True, null=True, editable=False)
+    pdf_filename = models.CharField(max_length=255, blank=True, editable=False)
     is_active = models.BooleanField('\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u043d\u0430 \u0441\u0430\u0439\u0442\u0435', default=True)
+
+    @property
+    def has_pdf_file(self):
+        return bool(self.pdf_data or self.pdf)
 
     class Meta:
         verbose_name = '\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043a\u043d\u0438\u0433\u0430 PDF'

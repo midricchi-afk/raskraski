@@ -129,7 +129,19 @@ class FreePackAdmin(admin.ModelAdmin):
 
     @admin.display(boolean=True, description='PDF загружен')
     def has_pdf(self, obj):
-        return bool(obj.pdf)
+        return obj.has_pdf_file
+
+    def save_model(self, request, obj, form, change):
+        uploaded_pdf = request.FILES.get('pdf')
+        if uploaded_pdf is not None:
+            uploaded_pdf.seek(0)
+            obj.pdf_data = uploaded_pdf.read()
+            obj.pdf_filename = uploaded_pdf.name
+            uploaded_pdf.seek(0)
+        elif 'pdf' in form.changed_data and not obj.pdf:
+            obj.pdf_data = None
+            obj.pdf_filename = ''
+        super().save_model(request, obj, form, change)
 
     def has_add_permission(self, request):
         return False
