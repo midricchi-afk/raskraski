@@ -50,9 +50,8 @@ DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', STORE_EMAIL)
 if not EMAIL_HOST_PASSWORD:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-STORE_NAME = 'Магазин'
+STORE_NAME = 'Puzzle Garden'
 STORE_ADDRESS = 'г. Москва, ул. Примерная, д. 1'
 STORE_PHONE = '+7 (495) 123-45-67'
-STORE_EMAIL = 'info@example.com'
 
 CSRF_TRUSTED_ORIGINS = ['https://puzzlegardenpro.com', 'https://www.puzzlegardenpro.com']
