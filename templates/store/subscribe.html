@@ -3,16 +3,27 @@
 {% block content %}
 <section class="form-page">
   <div class="form-card">
-    <span class="eyebrow">Free printable</span>
-    <h1>{{ pack.title }}</h1>
-    <p>{{ pack.description }}</p>
-    {% if error %}<p class="form-error" role="alert">Please enter a valid email and agree to the mailing list.</p>{% endif %}
+    <span class="eyebrow" data-en="Free printable" data-ru="Бесплатная распечатка">Free printable</span>
+    {% if "котят" in pack.title|lower or "kitten" in pack.title|lower %}
+      <h1 data-en="Kittens' Garden Adventures" data-ru="{{ pack.title }}">{{ pack.title }}</h1>
+      <p data-en="Playful I-Spy puzzles, mazes, and creative activities invite children to explore the kittens' garden away from screens." data-ru="{{ pack.description }}">{{ pack.description }}</p>
+    {% elif "дорожк" in pack.title|lower or "logic" in pack.title|lower %}
+      <h1 data-en="Logic Paths: Connect &amp; Count" data-ru="{{ pack.title }}">{{ pack.title }}</h1>
+      <p data-en="Help your child learn early counting and logic by connecting colorful fruits, vegetables, and shapes in the right order." data-ru="{{ pack.description }}">{{ pack.description }}</p>
+    {% elif "кошек" in pack.title|lower or "maze" in pack.title|lower or "лабиринт" in pack.title|lower %}
+      <h1 data-en="The Cat Shape Maze Book" data-ru="{{ pack.title }}">{{ pack.title }}</h1>
+      <p data-en="Don't let the cute silhouettes fool you: inside are 34 challenging expert-level cat-shaped grid mazes with false entrances, clever traps, and complete solutions." data-ru="{{ pack.description }}">{{ pack.description }}</p>
+    {% else %}
+      <h1>{{ pack.title }}</h1>
+      <p>{{ pack.description }}</p>
+    {% endif %}
+    {% if error %}<p class="form-error" role="alert" data-en="Please enter a valid email and agree to the mailing list." data-ru="Укажите корректный email и подтвердите согласие на рассылку.">Please enter a valid email and agree to the mailing list.</p>{% endif %}
     <form method="post">
       {% csrf_token %}
-      <label for="email">Email address</label>
+      <label for="email" data-en="Email address" data-ru="Электронная почта">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-      <label class="check"><input type="checkbox" name="consent" required><span>I agree to receive the free pack and occasional emails about new puzzles. I can unsubscribe at any time.</span></label>
-      <button class="button button-primary" type="submit">Download Free PDF</button>
+      <label class="check"><input type="checkbox" name="consent" required><span data-en="I agree to receive the free pack and occasional emails about new puzzles. I can unsubscribe at any time." data-ru="Я согласен(на) получить бесплатный набор и периодические письма о новых головоломках. Отписаться можно в любой момент.">I agree to receive the free pack and occasional emails about new puzzles. I can unsubscribe at any time.</span></label>
+      <button class="button button-primary" type="submit" data-en="Download Free PDF" data-ru="Скачать бесплатный PDF">Download Free PDF</button>
     </form>
   </div>
 </section>
