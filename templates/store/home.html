@@ -88,19 +88,9 @@
 <section class="section" id="free">
   <div class="section-heading has-section-icon"><div><h2 data-en="Choose your free pack" data-ru="&#1042;&#1099;&#1073;&#1077;&#1088;&#1080;&#1090;&#1077; &#1073;&#1077;&#1089;&#1087;&#1083;&#1072;&#1090;&#1085;&#1099;&#1081; &#1085;&#1072;&#1073;&#1086;&#1088;">Choose your free pack</h2></div><img class="section-heading-icon section-heading-icon--free" src="{% static 'pika2.png' %}" alt="" aria-hidden="true"></div>
   <div class="free-grid">
-    {% for pack in free_packs %}
-    <article class="free-card">
-      <div class="free-art {% cycle 'kids' 'grownups' %}">{% if pack.cover %}<img src="{{ pack.cover.url }}" alt="">{% else %}<span>{% cycle '🐱' '✦' %}</span>{% endif %}</div>
-      <div class="free-copy"><span class="tag">{{ pack.audience }}</span><h3>{{ pack.title }}</h3><p>{{ pack.description }}</p><a class="button button-secondary" href="{% url 'subscribe' pack.id %}" data-en="Download Free PDF" data-ru="Скачать бесплатный PDF">Download Free PDF</a></div>
-    </article>
-    {% empty %}
-        {% if not kitten_free_pack and not logic_paths_free_pack and not cat_shape_free_pack %}
-    <article class="free-card"><div class="free-art grownups"><span>✦</span></div><div class="free-copy"><span class="tag" data-en="Teens &amp; Adults" data-ru="Подростки и взрослые">Teens &amp; Adults</span><h3>Logic Mix</h3><p data-en="A cat-shaped maze and a Connect Pattern puzzle." data-ru="Лабиринт в форме кошки и головоломка «Соединить узор».">A cat-shaped maze and a Connect Pattern puzzle.</p><a class="button button-secondary" href="#">Download Free PDF</a></div></article>
-    {% endif %}
-    {% endfor %}
     {% include 'store/kitten_book_feature.html' %}
-      {% include 'store/logic_paths_free_card.html' %}
-        {% include 'store/cat_shape_maze_free_card.html' %}
+    {% include 'store/logic_paths_free_card.html' %}
+    {% include 'store/cat_shape_maze_free_card.html' %}
   </div>
 </section>
 

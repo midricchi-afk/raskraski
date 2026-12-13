@@ -67,12 +67,19 @@ class ProductAdmin(admin.ModelAdmin):
     )
     inlines = [ProductPreviewInline]
 
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
 ProductPreviewInline.verbose_name = '\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 \u0434\u043b\u044f \u043f\u0440\u0435\u0432\u044c\u044e \u043a\u043d\u0438\u0433\u0438'
 ProductPreviewInline.verbose_name_plural = '\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u044b \u0434\u043b\u044f \u043f\u0440\u0435\u0432\u044c\u044e \u043a\u043d\u0438\u0433\u0438 (\u0434\u043e 4 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0439)'
 ProductPreviewInline.verbose_name_plural = ProductPreviewInline.verbose_name_plural.replace('4', '8')
 ProductAdmin.fieldsets = (
-    ('\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u043e \u043a\u043d\u0438\u0433\u0435', {
+    ('НЕ ТРОГАЙТЕ ЭТО, ЕСЛИ НЕ ХОТИТЕ СДЕЛАТЬ ЕЩЁ ОДИН БЛОК НА САЙТЕ!', {
         'fields': ('title', 'audience', 'description', 'details', 'is_active', 'position'),
+        'description': 'ВНИМАНИЕ: создание новой книги здесь добавит ещё один отдельный блок на главную страницу. Если нужно просто загрузить бесплатный PDF к существующей книге — перейдите в раздел «Бесплатные книги PDF».',
     }),
     ('\u041e\u0431\u043b\u043e\u0436\u043a\u0430, \u0444\u043e\u0442\u043e \u0441\u0442\u0440\u0430\u043d\u0438\u0446 \u0438 PDF-\u0444\u0430\u0439\u043b', {
         'fields': ('cover', 'pdf'),
@@ -86,9 +93,14 @@ ProductAdmin.fieldsets = (
 @admin.register(HomepageVisuals)
 class HomepageVisualsAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Настройки шапки сайта', {
+        ('Поменять картинку шапки сайта', {
             'fields': ('header_banner',),
-            'description': 'Загрузите новое изображение шапки. При замене останутся только капли и улитка; листья, цветок, пазл и тени будут отключены. Удалите файл, чтобы восстановить стандартную анимированную шапку.',
+            'description': (
+                'Рекомендуемый размер картинки для шапки: 1920 × 500 px (ширина 1600–2400 px, высота 450–600 px, '
+                'горизонтальный формат ~4:1, PNG/WebP/JPG). '
+                'При замене останутся только капли и улитка; листья, цветок, пазл и тени будут отключены. '
+                'Удалите файл, чтобы вернуть стандартную анимированную шапку.'
+            ),
         }),
         ('\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0439 \u0431\u043b\u043e\u043a \u2014 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438-\u043f\u0440\u0435\u0432\u044c\u044e', {
             'fields': ('free_preview_one', 'free_preview_two'),
@@ -106,18 +118,24 @@ class HomepageVisualsAdmin(admin.ModelAdmin):
 @admin.register(FreePack)
 class FreePackAdmin(admin.ModelAdmin):
     form = FreePackAdminForm
-    list_display = ("title", "audience", "is_active")
-    list_editable = ("is_active",)
-    list_filter = ("is_active", "audience")
-    search_fields = ("title", "description", "details")
+    list_display = ("title", "has_pdf")
+    readonly_fields = ("title",)
     fieldsets = (
-        ('\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u043e \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e\u0439 PDF-\u043a\u043d\u0438\u0433\u0435', {
-            'fields': ('title', 'audience', 'description', 'details', 'is_active'),
-        }),
-        ('\u0424\u043e\u0442\u043e \u043e\u0431\u043b\u043e\u0436\u043a\u0438 \u0438 PDF-\u0444\u0430\u0439\u043b', {
-            'fields': ('cover', 'pdf'),
+        ('ЗАГРУЗИТЬ PDF К СУЩЕСТВУЮЩЕЙ КНИГЕ', {
+            'fields': ('title', 'pdf'),
+            'description': 'Выберите файл PDF для этой книги и нажмите «Сохранить» — он автоматически привяжется к кнопке «Скачать бесплатный PDF».',
         }),
     )
+
+    @admin.display(boolean=True, description='PDF загружен')
+    def has_pdf(self, obj):
+        return bool(obj.pdf)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 FreePackAdmin.inlines = [FreePackPreviewInline]

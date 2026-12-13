@@ -18,18 +18,46 @@ from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, Produc
 def home(request):
     free_packs = FreePack.objects.filter(is_active=True)
     kitten_free_pack = free_packs.filter(
-        Q(title__icontains="kitten") | Q(title__icontains="котят")
+        Q(audience__icontains="4–8")
+        | Q(audience__icontains="4-8")
+        | Q(title__icontains="kitten")
+        | Q(title__icontains="котят")
     ).first()
     kitten_product = Product.objects.filter(
-        Q(title__icontains="kittens") | Q(title__icontains="котят"),
+        Q(audience__icontains="4–8")
+        | Q(audience__icontains="4-8")
+        | Q(title__icontains="kittens")
+        | Q(title__icontains="котят"),
         is_active=True,
     ).first()
-    kitten_free_pack = free_packs.filter(audience__icontains="4–8").first() or kitten_free_pack
-    kitten_product = Product.objects.filter(audience__icontains="4–8", is_active=True).first() or kitten_product
-    logic_paths_free_pack = free_packs.filter(audience__icontains="3–5").first()
-    logic_paths_product = Product.objects.filter(audience__icontains="3–5", is_active=True).first()
-    cat_shape_product = Product.objects.filter(audience__icontains="продвинутый", is_active=True).first()
-    cat_shape_free_pack = free_packs.filter(audience__icontains="продвинутый").first()
+    logic_paths_free_pack = free_packs.filter(
+        Q(audience__icontains="3–5")
+        | Q(audience__icontains="3-5")
+        | Q(title__icontains="logic")
+        | Q(title__icontains="дорожк")
+    ).first()
+    logic_paths_product = Product.objects.filter(
+        Q(audience__icontains="3–5")
+        | Q(audience__icontains="3-5")
+        | Q(title__icontains="logic")
+        | Q(title__icontains="дорожк"),
+        is_active=True,
+    ).first()
+    cat_shape_product = Product.objects.filter(
+        Q(audience__icontains="продвинутый")
+        | Q(audience__icontains="advanced")
+        | Q(title__icontains="maze")
+        | Q(title__icontains="лабиринт")
+        | Q(title__icontains="кошек"),
+        is_active=True,
+    ).first()
+    cat_shape_free_pack = free_packs.filter(
+        Q(audience__icontains="продвинутый")
+        | Q(audience__icontains="advanced")
+        | Q(title__icontains="maze")
+        | Q(title__icontains="лабиринт")
+        | Q(title__icontains="кошек")
+    ).first()
     if kitten_free_pack:
         free_packs = free_packs.exclude(pk=kitten_free_pack.pk)
     if logic_paths_free_pack:

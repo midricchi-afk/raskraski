@@ -16,7 +16,7 @@ class Product(models.Model):
     pdf = models.FileField('PDF-\u0444\u0430\u0439\u043b \u043a\u043d\u0438\u0433\u0438', upload_to="pdfs", blank=True)
     price = models.DecimalField('\u0426\u0435\u043d\u0430 \u043a\u043d\u0438\u0433\u0438', max_digits=6, decimal_places=2, default="6.00")
     pdf_price = models.DecimalField('\u0426\u0435\u043d\u0430 PDF', max_digits=6, decimal_places=2, default="3.00")
-    currency = models.CharField('\u0412\u0430\u043b\u044e\u0442\u0430 \u0446\u0435\u043d\u044b', max_length=3, choices=CURRENCY_CHOICES, default="EUR")
+    currency = models.CharField('\u0412\u0430\u043b\u044e\u0442\u0430 \u0446\u0435\u043d\u044b', max_length=3, choices=CURRENCY_CHOICES, default="USD")
     payhip_url = models.URLField('\u0421\u0441\u044b\u043b\u043a\u0430 Payhip \u0434\u043b\u044f PDF', blank=True)
     amazon_url = models.URLField('\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 Amazon', blank=True)
     is_active = models.BooleanField('\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u043d\u0430 \u0441\u0430\u0439\u0442\u0435', default=True)
