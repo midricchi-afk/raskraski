@@ -75,7 +75,7 @@
         <p class="product-price-line"><span data-en="Paperback:" data-ru="&#1041;&#1091;&#1084;&#1072;&#1078;&#1085;&#1072;&#1103; &#1082;&#1085;&#1080;&#1075;&#1072;:">Paperback:</span> {{ product.price|floatformat:'0' }}{{ product.currency_symbol }} &middot; <span>PDF:</span> {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</p>
         <div class="product-actions">
             <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</a>
-            {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% else %}<button class="button book-buy-button" type="button" disabled data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</button>{% endif %}
+            {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% endif %}
             {% if product.amazon_url %}<a class="button book-buy-button" href="{{ product.amazon_url }}" target="_blank" rel="noopener" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>{% endif %}
         </div>
       </div>
@@ -83,6 +83,79 @@
       {% endif %}
     {% endfor %}
   </div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow" data-en="Reader reviews" data-ru="Отзывы читателей">Reader reviews</span>
+      <h2 data-en="Loved by families &amp; puzzle fans" data-ru="Отзывы родителей и любителей головоломок">Loved by families &amp; puzzle fans</h2>
+    </div>
+    <div class="reviews-rating-badge" aria-label="Average rating 4.9 out of 5">
+      <span class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <strong>4.9 / 5</strong>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p data-en="We grabbed the $3 PDF first to test a couple of pages, and ended up ordering the paperback too. The illustrations are super sweet without being overly cluttered, which makes it really easy for my daughter to stay inside the lines. Having the PDF is a lifesaver—whenever she wants to color the same garden kitten again in different colors, I just print another sheet." data-ru="Сначала взяли PDF за $3, чтобы попробовать пару страниц, а в итоге заказали и бумажную книгу. Иллюстрации очень милые и не перегруженные деталями, поэтому дочке легко раскрашивать аккуратно. PDF — настоящее спасение: когда она хочет снова раскрасить того же котёнка в других цветах, я просто печатаю ещё один лист.">We grabbed the $3 PDF first to test a couple of pages, and ended up ordering the paperback too. The illustrations are super sweet without being overly cluttered, which makes it really easy for my daughter to stay inside the lines. Having the PDF is a lifesaver—whenever she wants to color the same garden kitten again in different colors, I just print another sheet.</p>
+      <strong class="review-author">Claire Bennett</strong>
+    </article>
+
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p data-en="Finally an activity book that actually holds my 4-year-old’s attention without needing a tablet. The paths start simple enough for little hands to build confidence, and the counting exercises feel like a game rather than a lesson. Great layout, plenty of breathing room on each page, and zero frustration." data-ru="Наконец-то развивающая книга, которая действительно удерживает внимание моего 4-летнего ребёнка без планшета. Дорожки начинаются достаточно просто, чтобы малыш почувствовал уверенность, а задания на счёт ощущаются как игра, а не урок. Отличная вёрстка, много свободного места на странице и никакого раздражения.">Finally an activity book that actually holds my 4-year-old’s attention without needing a tablet. The paths start simple enough for little hands to build confidence, and the counting exercises feel like a game rather than a lesson. Great layout, plenty of breathing room on each page, and zero frustration.</p>
+      <strong class="review-author">Hannah Brooks</strong>
+    </article>
+
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p data-en="I bought this mostly because I love cat-themed art, and I was genuinely surprised by how clever and challenging the mazes actually are. They aren't quick 10-second puzzles—you really have to slow down and trace carefully. It’s become my favorite way to unwind in the evening with a cup of tea." data-ru="Купила в первую очередь из-за любви к кошачьим иллюстрациям, и была приятно удивлена тем, насколько умными и сложными оказались сами лабиринты. Это не быстрые задачки на 10 секунд — здесь действительно нужно замедлиться и внимательно проследить путь. Стало моим любимым способом расслабиться вечером с чашкой чая.">I bought this mostly because I love cat-themed art, and I was genuinely surprised by how clever and challenging the mazes actually are. They aren't quick 10-second puzzles—you really have to slow down and trace carefully. It’s become my favorite way to unwind in the evening with a cup of tea.</p>
+      <strong class="review-author">Sophie Reed</strong>
+    </article>
+
+    <article class="review-card">
+      <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p data-en="Picked up the PDF version before a long flight and printed out a stack of pages. Even as someone who does puzzle books regularly, a few of these advanced cat-shaped mazes made me stop and rethink my route twice. Clean lines, creative silhouettes, and way more satisfying than staring at a phone." data-ru="Взял PDF-версию перед долгим перелётом и распечатал стопку страниц. Даже при том, что я регулярно решаю головоломки, несколько сложных лабиринтов заставили меня остановиться и дважды пересмотреть маршрут. Чёткие линии, классные силуэты и намного приятнее, чем смотреть в телефон.">Picked up the PDF version before a long flight and printed out a stack of pages. Even as someone who does puzzle books regularly, a few of these advanced cat-shaped mazes made me stop and rethink my route twice. Clean lines, creative silhouettes, and way more satisfying than staring at a phone.</p>
+      <strong class="review-author">Daniel Carter</strong>
+    </article>
+
+    {% for review in reviews %}
+    <article class="review-card">
+      <div class="review-stars" aria-label="{{ review.rating }} out of 5 stars">{% for _ in "12345" %}{% if forloop.counter <= review.rating %}&#9733;{% else %}&#9734;{% endif %}{% endfor %}</div>
+      <p>{{ review.text }}</p>
+      <strong class="review-author">{{ review.author_name }}</strong>
+    </article>
+    {% endfor %}
+  </div>
+
+  <details class="review-form-wrap">
+    <summary class="button button-outline" data-en="Leave a review" data-ru="Оставить отзыв">Leave a review</summary>
+    <form class="review-form" method="post" action="{% url 'submit_review' %}">
+      {% csrf_token %}
+      <div class="review-form-row">
+        <label for="review-name" data-en="Your name" data-ru="Ваше имя">Your name</label>
+        <input id="review-name" name="author_name" type="text" maxlength="80" required>
+      </div>
+      <div class="review-form-row">
+        <label for="review-rating" data-en="Rating" data-ru="Оценка">Rating</label>
+        <select id="review-rating" name="rating">
+          <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5)</option>
+          <option value="4">&#9733;&#9733;&#9733;&#9733;&#9734; (4)</option>
+          <option value="3">&#9733;&#9733;&#9733;&#9734;&#9734; (3)</option>
+          <option value="2">&#9733;&#9733;&#9734;&#9734;&#9734; (2)</option>
+          <option value="1">&#9733;&#9734;&#9734;&#9734;&#9734; (1)</option>
+        </select>
+      </div>
+      <div class="review-form-row">
+        <label for="review-text" data-en="Your review" data-ru="Ваш отзыв">Your review</label>
+        <textarea id="review-text" name="text" rows="3" required></textarea>
+      </div>
+      <button class="button button-primary" type="submit" data-en="Submit review" data-ru="Отправить отзыв">Submit review</button>
+    </form>
+  </details>
 </section>
 
 <section class="section" id="free">

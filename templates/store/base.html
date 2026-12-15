@@ -1,4 +1,4 @@
-{% load static %}
+{% load static admin_stats %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,7 +7,7 @@
   <meta name="description" content="Original printable puzzles and activity books with hand-drawn art.">
   <title>{% block title %}Puzzle Garden{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'styles.css' %}">
-  <link rel="stylesheet" href="{% static 'language-layout.css' %}?v=20261209-lightbox-mobile-fix">
+  <link rel="stylesheet" href="{% static 'language-layout.css' %}?v=20261215-reviews">
   <link rel="stylesheet" href="{% static 'header-final.css' %}?v=20261209-mobile-header-contacts">
   <script src="{% static 'script.js' %}?v=20261205-mobile-burger-toggle" defer></script>
   <script src="{% static 'header-effect.js' %}?v=20261205-mobile-welcome-above-snail" defer></script>
@@ -67,6 +67,11 @@
           </a>
         </div>
       </div>
+      {% get_unique_visitors_count as unique_visitors %}
+      <p class="footer-visitors" style="margin-top: 8px; font-size: 13px; color: var(--muted);">
+        <span data-en="Unique visitors:" data-ru="Уникальных посетителей:">Unique visitors:</span>
+        <strong>{{ unique_visitors }}</strong>
+      </p>
     </div>
     <div class="footer-links">
       <a href="/privacy.html" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</a>

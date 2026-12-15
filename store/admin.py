@@ -1,7 +1,11 @@
-from django.contrib import admin
+import mimetypes
+from django.conf import settings
+from django.contrib import admin, messages
+from django.core.mail import EmailMessage
 from django import forms
 from django.contrib.auth.models import Group, User
-from .models import Article, FreePack, FreePackPreview, HomepageVisuals, Order, OrderItem, Product, ProductPreview, Purchase, Subscriber
+from django.utils import timezone
+from .models import Article, FreePack, FreePackPreview, HomepageVisuals, NewsletterCampaign, Order, OrderItem, Product, ProductPreview, Purchase, Review, Subscriber
 
 
 class PDFUploadFormMixin:
@@ -181,6 +185,76 @@ class OrderAdmin(admin.ModelAdmin):
     list_filter = ('created_at',)
     readonly_fields = ('created_at',)
     inlines = [OrderItemInline]
+
+
+@admin.register(NewsletterCampaign)
+class NewsletterCampaignAdmin(admin.ModelAdmin):
+    list_display = ('subject', 'sent_count', 'sent_at', 'created_at')
+    readonly_fields = ('sent_count', 'sent_at', 'created_at')
+    fieldsets = (
+        ('НОВАЯ РАССЫЛКА ВСЕМ ПОДПИСЧИКАМ', {
+            'fields': ('subject', 'body', 'attachment'),
+            'description': (
+                'Заполните тему, текст письма и при необходимости прикрепите PDF или JPG. '
+                'После нажатия «Сохранить» письмо сразу отправится всем подписчикам с почты сайта.'
+            ),
+        }),
+        ('Статус отправки', {
+            'fields': ('sent_count', 'sent_at', 'created_at'),
+        }),
+    )
+
+    def save_model(self, request, obj, form, change):
+        uploaded_file = request.FILES.get('attachment')
+        attachment_name = uploaded_file.name if uploaded_file else ''
+        attachment_bytes = None
+        attachment_type = None
+        if uploaded_file is not None:
+            uploaded_file.seek(0)
+            attachment_bytes = uploaded_file.read()
+            attachment_type = mimetypes.guess_type(attachment_name)[0] or 'application/octet-stream'
+            uploaded_file.seek(0)
+
+        super().save_model(request, obj, form, change)
+
+        if not obj.sent_at:
+            recipients = list(
+                Subscriber.objects.filter(consent=True)
+                .exclude(email='')
+                .values_list('email', flat=True)
+            )
+            sent = 0
+            for recipient in recipients:
+                msg = EmailMessage(
+                    subject=obj.subject,
+                    body=obj.body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=[recipient],
+                )
+                if attachment_bytes is not None:
+                    msg.attach(attachment_name, attachment_bytes, attachment_type)
+                elif obj.attachment:
+                    obj.attachment.open('rb')
+                    try:
+                        mime = mimetypes.guess_type(obj.attachment.name)[0] or 'application/octet-stream'
+                        msg.attach(obj.attachment.name.split('/')[-1], obj.attachment.read(), mime)
+                    finally:
+                        obj.attachment.close()
+                msg.send(fail_silently=True)
+                sent += 1
+
+            obj.sent_count = sent
+            obj.sent_at = timezone.now()
+            obj.save(update_fields=['sent_count', 'sent_at'])
+            messages.success(request, f'Рассылка отправлена {sent} подписчикам.')
+
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    list_display = ('author_name', 'rating', 'is_published', 'created_at')
+    list_editable = ('is_published',)
+    list_filter = ('is_published', 'rating')
+    search_fields = ('author_name', 'text')
 
 
 admin.site.site_header = '\u041f\u0430\u043d\u0435\u043b\u044c \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u043c\u0430\u0433\u0430\u0437\u0438\u043d\u043e\u043c'

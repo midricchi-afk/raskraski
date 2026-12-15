@@ -160,6 +160,39 @@ class PdfDownload(models.Model):
         verbose_name_plural = 'Скачивания PDF'
 
 
+class NewsletterCampaign(models.Model):
+    subject = models.CharField('Тема письма', max_length=200)
+    body = models.TextField('Текст письма')
+    attachment = models.FileField('Файл (PDF или JPG)', upload_to='newsletters', blank=True)
+    sent_count = models.PositiveIntegerField('Отправлено получателям', default=0, editable=False)
+    sent_at = models.DateTimeField('Дата отправки', null=True, blank=True, editable=False)
+    created_at = models.DateTimeField('Создано', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Рассылка писем'
+        verbose_name_plural = 'Рассылка писем'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.subject
+
+
+class Review(models.Model):
+    author_name = models.CharField('Имя', max_length=80)
+    rating = models.PositiveSmallIntegerField('Оценка (1–5)', default=5)
+    text = models.TextField('Отзыв')
+    is_published = models.BooleanField('Опубликован на сайте', default=False)
+    created_at = models.DateTimeField('Дата', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Отзыв'
+        verbose_name_plural = 'Отзывы'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.author_name} ({self.rating}/5)"
+
+
 class Purchase(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="purchases", verbose_name='Пользователь')
     product = models.ForeignKey(Product, on_delete=models.CASCADE, verbose_name='\u041a\u043d\u0438\u0433\u0430')

@@ -38,9 +38,12 @@
     </div>
   </div>
 
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
     <h3 style="margin: 0; font-size: 14px;">Последние лиды</h3>
-    <a href="{% url 'admin:store_subscriber_changelist' %}" style="font-size: 13px;">Все лиды ({{ stats.leads_count }}) &rarr;</a>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <a href="{% url 'admin:store_newslettercampaign_add' %}" style="padding: 6px 12px; background: #315f4d; color: #fff; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600;">+ Сделать рассылку</a>
+      <a href="{% url 'admin:store_subscriber_changelist' %}" style="font-size: 13px;">Все лиды ({{ stats.leads_count }}) &rarr;</a>
+    </div>
   </div>
 
   {% if stats.leads %}

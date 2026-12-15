@@ -13,7 +13,7 @@ from decimal import Decimal
 import io
 import re
 
-from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, PdfDownload, Product, Purchase, SiteVisit, Subscriber
+from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, PdfDownload, Product, Purchase, Review, SiteVisit, Subscriber
 
 
 def home(request):
@@ -82,6 +82,7 @@ def home(request):
         "cat_shape_free_pack": cat_shape_free_pack,
         "products": Product.objects.filter(is_active=True),
         "articles": Article.objects.filter(published=True)[:3],
+        "reviews": Review.objects.filter(is_published=True),
         "homepage_visuals": HomepageVisuals.objects.first(),
     })
 
@@ -186,10 +187,48 @@ def add_to_cart(request, product_id):
     if current_currencies and product.currency not in current_currencies:
         messages.error(request, "Your cart can contain products priced in one currency at a time.")
         return redirect('account')
+
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
     key = str(product.id)
     cart[key] = int(cart.get(key, 0)) + 1
     request.session.modified = True
     return redirect('account')
+
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
 
 
 def cart_remove(request, product_id):
@@ -197,6 +236,25 @@ def cart_remove(request, product_id):
     cart.pop(str(product_id), None)
     request.session.modified = True
     return redirect('account')
+
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
 
 
 def cart_quantity(request, product_id):
@@ -208,10 +266,48 @@ def cart_quantity(request, product_id):
     return redirect('account')
 
 
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
+
+
 def checkout(request):
     cart = get_cart(request)
     if not cart:
         return redirect('account')
+
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
 
     if request.method == 'POST':
         customer_email = request.POST.get('email', '').strip()
@@ -306,4 +402,62 @@ def checkout(request):
         request.session.modified = True
         return redirect('account')
 
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
+
     return redirect('account')
+
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')
+
+
+
+def submit_review(request):
+    if request.method == 'POST':
+        author_name = request.POST.get('author_name', '').strip()
+        text = request.POST.get('text', '').strip()
+        try:
+            rating = max(1, min(5, int(request.POST.get('rating', 5))))
+        except (TypeError, ValueError):
+            rating = 5
+        if author_name and text:
+            Review.objects.create(
+                author_name=author_name[:80],
+                rating=rating,
+                text=text,
+                is_published=False,
+            )
+            messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
+    return redirect('/#reviews')

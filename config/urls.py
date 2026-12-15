@@ -35,6 +35,7 @@ urlpatterns = [
     path('cart/remove/<int:product_id>/', views.cart_remove, name='cart_remove'),
     path('cart/quantity/<int:product_id>/', views.cart_quantity, name='cart_quantity'),
     path('checkout/', views.checkout, name='checkout'),
+    path('reviews/add/', views.submit_review, name='submit_review'),
 ]
 
 if settings.DEBUG:

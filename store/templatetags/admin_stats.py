@@ -14,7 +14,7 @@ def get_admin_dashboard_stats():
 
     leads = list(
         Subscriber.objects.select_related("pack")
-        .order_by("-created_at")[:15]
+        .order_by("-created_at")[:5]
     )
 
     return {
@@ -26,3 +26,8 @@ def get_admin_dashboard_stats():
         "leads_pct": round((leads_count / max_val) * 100),
         "leads": leads,
     }
+
+
+@register.simple_tag
+def get_unique_visitors_count():
+    return SiteVisit.objects.values("session_key").distinct().count()
