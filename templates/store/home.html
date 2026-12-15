@@ -1,7 +1,8 @@
 {% extends 'store/base.html' %}
 {% load static store_text %}
 {% block body_class %}home-page{% endblock %}
-{% block title %}Puzzle Garden — Printable Puzzles & Activity Books{% endblock %}
+{% block title %}{% if page_lang == 'ru' %}Развивающие книги и тетради PDF 3–6 лет, лабиринты и головоломки | Puzzle Garden{% else %}Printable Activity Books for Kids PDF & Print at Home Workbooks | Puzzle Garden{% endif %}{% endblock %}
+{% block meta_description %}{% if page_lang == 'ru' %}Скачивайте развивающие книги и тетради PDF для детей 3–6 лет, логические дорожки, лабиринты и головоломки для печати — творческие игры без экранов.{% else %}Instant download kids workbooks, printable activity books for kids PDF, and educational activity books ages 3-6. Kids puzzle and coloring PDF—print at home.{% endif %}{% endblock %}
 {% block content %}
 <div class="header-banner{% if homepage_visuals and homepage_visuals.header_banner %} header-banner-custom{% endif %}" data-water-banner aria-label="Pastel rainbow, sleeping cat, fox, and flowers">
   <img src="{% if homepage_visuals and homepage_visuals.header_banner %}{{ homepage_visuals.header_banner.url }}{% else %}{% static 'header pazzle.png' %}{% endif %}" alt="Иллюстрация шапки Puzzle Garden">
@@ -56,7 +57,8 @@
 </section>
 
 <section class="section" id="books">
-  <div class="section-heading has-section-icon"><div><span class="eyebrow" data-en="The collection" data-ru="&#1050;&#1086;&#1083;&#1083;&#1077;&#1082;&#1094;&#1080;&#1103;">The collection</span><h2 data-en="Choose a book" data-ru="&#1042;&#1099;&#1073;&#1077;&#1088;&#1080;&#1090;&#1077; &#1082;&#1085;&#1080;&#1075;&#1091;">Choose a book</h2></div><img class="section-heading-icon section-heading-icon--books" src="{% static 'pica.png' %}" alt="" aria-hidden="true"></div>
+  <div class="section-heading has-section-icon"><div><span class="eyebrow" data-en="The collection" data-ru="&#1050;&#1086;&#1083;&#1083;&#1077;&#1082;&#1094;&#1080;&#1103;">The collection</span><h2 data-en="Printable Activity Books for Kids PDF &amp; Print at Home Workbooks" data-ru="Развивающие книги и тетради PDF 3–6 лет, лабиринты, логические дорожки и головоломки для печати">{% if page_lang == 'ru' %}Развивающие книги и тетради PDF 3–6 лет, лабиринты, логические дорожки и головоломки для печати{% else %}Printable Activity Books for Kids PDF &amp; Print at Home Workbooks{% endif %}</h2></div><img class="section-heading-icon section-heading-icon--books" src="{% static 'pica.png' %}" alt="" aria-hidden="true"></div>
+  <p class="books-seo-intro" style="margin: -14px 0 24px; color: var(--muted); max-width: 820px; font-size: 15px;" data-en="Explore instant download kids workbooks and educational activity books ages 3–6. Each print at home activity book and kids puzzle and coloring PDF is hand-illustrated for screen-free fun, focus, and creative learning—available as a $3 PDF or $6 Amazon paperback." data-ru="Авторские иллюстрированные развивающие книги, логические дорожки, лабиринты и головоломки для детей 3–6 лет, подростков и взрослых — в удобном формате PDF для печати дома или в бумажном издании на Amazon.">{% if page_lang == 'ru' %}Авторские иллюстрированные развивающие книги, логические дорожки, лабиринты и головоломки для детей 3–6 лет, подростков и взрослых — в удобном формате PDF для печати дома или в бумажном издании на Amazon.{% else %}Explore instant download kids workbooks and educational activity books ages 3–6. Each print at home activity book and kids puzzle and coloring PDF is hand-illustrated for screen-free fun, focus, and creative learning—available as a $3 PDF or $6 Amazon paperback.{% endif %}</p>
   <div class="product-grid">
     {% for product in products %}
         {% if kitten_product and product.id == kitten_product.id %}
@@ -217,4 +219,129 @@
     {% endfor %}
   </div>
 </section>
+
+<section class="section" id="faq">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow" data-en="Frequently asked questions" data-ru="Частые вопросы">Frequently asked questions</span>
+      <h2 data-en="Questions &amp; Answers" data-ru="Ответы на частые вопросы">Questions &amp; Answers</h2>
+    </div>
+  </div>
+  <div class="book-faq" style="max-width: 820px;">
+    <details>
+      <summary data-en="What are the best screen-free &amp; quiet time activities for 3–6 year olds at home?" data-ru="Какие спокойные занятия без экранов подойдут для детей 3–6 лет дома?">What are the best screen-free &amp; quiet time activities for 3–6 year olds at home?</summary>
+      <p data-en="Our printable activity books for kids PDF—like Kittens' Garden Adventures and Logic Paths: Connect &amp; Count—give ages 3–6 engaging coloring, I-Spy, and tracing puzzles for calm, screen-free quiet time at home." data-ru="Наши печатные развивающие тетради PDF — «Приключения в саду котят» и «Логические дорожки: соединяй и считай» — отлично подходят для спокойных игр и раскрашивания без экранов дома.">Our printable activity books for kids PDF—like Kittens' Garden Adventures and Logic Paths: Connect &amp; Count—give ages 3–6 engaging coloring, I-Spy, and tracing puzzles for calm, screen-free quiet time at home.</p>
+    </details>
+    <details>
+      <summary data-en="Can I use these as printable airplane, road trip, and restaurant travel activities for kids?" data-ru="Подойдут ли задания для самолёта, дороги и ресторана?">Can I use these as printable airplane, road trip, and restaurant travel activities for kids?</summary>
+      <p data-en="Yes. Simply print a stack of pages at home before your trip—each instant download PDF works great as compact airplane, road trip, or restaurant travel activities for kids." data-ru="Да. Просто распечатайте нужное количество страниц перед поездкой — листы удобно брать с собой в самолёт, машину или ресторан.">Yes. Simply print a stack of pages at home before your trip—each instant download PDF works great as compact airplane, road trip, or restaurant travel activities for kids.</p>
+    </details>
+    <details>
+      <summary data-en="Are these good rainy day activities for preschoolers (ages 3–6) without tablets?" data-ru="Подходят ли книги для дождливого дня с дошкольниками без планшета?">Are these good rainy day activities for preschoolers (ages 3–6) without tablets?</summary>
+      <p data-en="Definitely. From easy line art cat coloring sheets to fruit counting paths, these print-at-home workbooks keep preschoolers entertained for hours on rainy days without tablets." data-ru="Да, от простых раскрасок с котятами до логических дорожек с фруктами — эти тетради надолго увлекают дошкольников без планшета.">Definitely. From easy line art cat coloring sheets to fruit counting paths, these print-at-home workbooks keep preschoolers entertained for hours on rainy days without tablets.</p>
+    </details>
+    <details>
+      <summary data-en="How do these books support preschool logic, counting, and fine motor skills for homeschooling?" data-ru="Как задания помогают в домашнем обучении (логика, счёт, мелкая моторика)?">How do these books support preschool logic, counting, and fine motor skills for homeschooling?</summary>
+      <p data-en="Logic Paths: Connect &amp; Count focuses on fine motor skills tracing, number sequences (1–4+), and homeschool logic games for kindergarten and preschool learners." data-ru="Книга «Логические дорожки» развивает мелкую моторику, ранний счёт и логическое мышление в игровой форме для дошкольников.">Logic Paths: Connect &amp; Count focuses on fine motor skills tracing, number sequences (1–4+), and homeschool logic games for kindergarten and preschool learners.</p>
+    </details>
+    <details>
+      <summary data-en="What is the difference between the $3 instant-download PDF and $6 Amazon paperback?" data-ru="В чём разница между PDF за $3 и бумажной книгой на Amazon за $6?">What is the difference between the $3 instant-download PDF and $6 Amazon paperback?</summary>
+      <p data-en="The $3 PDF gives you instant digital access to print unlimited copies at home whenever your child wants to redo a page, while the $6 Amazon paperback is a full-color printed 8.5 × 11 inch book shipped to your door." data-ru="PDF за $3 позволяет мгновенно скачать файл и печатать страницы дома сколько угодно раз, а бумажная книга за $6 на Amazon — это готовое полноцветное печатное издание.">The $3 PDF gives you instant digital access to print unlimited copies at home whenever your child wants to redo a page, while the $6 Amazon paperback is a full-color printed 8.5 × 11 inch book shipped to your door.</p>
+    </details>
+    <details>
+      <summary data-en="What is the difficulty level of &quot;The Cat Shape Maze Book&quot; for teens and adults?" data-ru="Какой уровень сложности у книги «Лабиринты в форме кошек»?">What is the difficulty level of &quot;The Cat Shape Maze Book&quot; for teens and adults?</summary>
+      <p data-en="It is an advanced, challenging maze book for teens and adults—featuring 34 dense cat-shaped grid mazes with false entrances, loops, and complete solutions at the back." data-ru="Это книга повышенной сложности для подростков и взрослых: 34 плотных сеточных лабиринта с ложными входами и полными ответами в конце.">It is an advanced, challenging maze book for teens and adults—featuring 34 dense cat-shaped grid mazes with false entrances, loops, and complete solutions at the back.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Printable Activity Books, Mazes & Logic Puzzles (PDF & Paperback)",
+      "url": "{{ request.build_absolute_uri }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Puzzle Garden"
+      }
+    },
+    {
+      "@type": ["Book", "Product"],
+      "name": "Kittens' Garden Adventures",
+      "description": "Playful I-Spy puzzles, mazes, and creative activities invite children to explore the kittens' garden away from screens.",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'book/1.png' %}",
+      "typicalAgeRange": "3-6",
+      "author": { "@type": "Person", "name": "Claire Freeman" },
+      "publisher": { "@type": "Organization", "name": "Puzzle Garden" },
+      "offers": [
+        { "@type": "Offer", "name": "PDF", "price": "3.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "6.00", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HT82P3XJ", "availability": "https://schema.org/InStock" }
+      ]
+    },
+    {
+      "@type": ["Book", "Product"],
+      "name": "Logic Paths: Connect & Count",
+      "description": "Help your child learn early counting and logic by connecting colorful fruits, vegetables, and shapes in the right order.",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'book2/9.png' %}",
+      "typicalAgeRange": "3-6",
+      "author": { "@type": "Person", "name": "Valeriia Samodelko" },
+      "publisher": { "@type": "Organization", "name": "Puzzle Garden" },
+      "offers": [
+        { "@type": "Offer", "name": "PDF", "price": "3.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "6.00", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGB6K6CG", "availability": "https://schema.org/InStock" }
+      ]
+    },
+    {
+      "@type": ["Book", "Product"],
+      "name": "The Cat Shape Maze Book",
+      "description": "34 challenging expert-level cat-shaped grid mazes with false entrances, clever traps, and complete solutions.",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'book3/Добавить заголовок (54).png' %}",
+      "author": { "@type": "Person", "name": "Claire Freeman" },
+      "publisher": { "@type": "Organization", "name": "Puzzle Garden" },
+      "offers": [
+        { "@type": "Offer", "name": "PDF", "price": "3.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "6.00", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGCWQN9G", "availability": "https://schema.org/InStock" }
+      ]
+    }
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the best screen-free & quiet time activities for 3–6 year olds at home?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Our printable activity books for kids PDF—like Kittens' Garden Adventures and Logic Paths: Connect & Count—give ages 3–6 engaging coloring, I-Spy, and tracing puzzles for calm, screen-free quiet time at home." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use these as printable airplane, road trip, and restaurant travel activities for kids?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Simply print a stack of pages at home before your trip—each instant download PDF works great as compact airplane, road trip, or restaurant travel activities for kids." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these good rainy day activities for preschoolers (ages 3–6) without tablets?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Definitely. From easy line art cat coloring sheets to fruit counting paths, these print-at-home workbooks keep preschoolers entertained for hours on rainy days without tablets." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do these books support preschool logic, counting, and fine motor skills for homeschooling?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Logic Paths: Connect & Count focuses on fine motor skills tracing, number sequences, and homeschool logic games for kindergarten and preschool learners." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the $3 instant-download PDF and $6 Amazon paperback?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The $3 PDF gives you instant digital access to print unlimited copies at home, while the $6 Amazon paperback is a full-color printed 8.5 x 11 inch book." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difficulty level of The Cat Shape Maze Book for teens and adults?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is an advanced, challenging maze book for teens and adults—featuring 34 dense cat-shaped grid mazes with false entrances, loops, and complete solutions." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 {% endblock %}
