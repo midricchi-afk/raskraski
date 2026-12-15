@@ -191,12 +191,13 @@ class OrderAdmin(admin.ModelAdmin):
 class NewsletterCampaignAdmin(admin.ModelAdmin):
     list_display = ('subject', 'sent_count', 'sent_at', 'created_at')
     readonly_fields = ('sent_count', 'sent_at', 'created_at')
+    filter_horizontal = ('recipients',)
     fieldsets = (
-        ('НОВАЯ РАССЫЛКА ВСЕМ ПОДПИСЧИКАМ', {
-            'fields': ('subject', 'body', 'attachment'),
+        ('НОВАЯ РАССЫЛКА ПОДПИСЧИКАМ', {
+            'fields': ('subject', 'body', 'attachment', 'recipients'),
             'description': (
                 'Заполните тему, текст письма и при необходимости прикрепите PDF или JPG. '
-                'После нажатия «Сохранить» письмо сразу отправится всем подписчикам с почты сайта.'
+                'Можно выбрать конкретных подписчиков или оставить список пустым — тогда письмо уйдёт всем.'
             ),
         }),
         ('Статус отправки', {
@@ -218,12 +219,17 @@ class NewsletterCampaignAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
         if not obj.sent_at:
-            recipients = list(
-                Subscriber.objects.filter(consent=True)
-                .exclude(email='')
-                .values_list('email', flat=True)
-            )
+            selected = form.cleaned_data.get('recipients')
+            if selected and selected.exists():
+                recipients = list(selected.exclude(email='').values_list('email', flat=True))
+            else:
+                recipients = list(
+                    Subscriber.objects.filter(consent=True)
+                    .exclude(email='')
+                    .values_list('email', flat=True)
+                )
             sent = 0
+            errors = []
             for recipient in recipients:
                 msg = EmailMessage(
                     subject=obj.subject,
@@ -240,13 +246,19 @@ class NewsletterCampaignAdmin(admin.ModelAdmin):
                         msg.attach(obj.attachment.name.split('/')[-1], obj.attachment.read(), mime)
                     finally:
                         obj.attachment.close()
-                msg.send(fail_silently=True)
-                sent += 1
+                try:
+                    msg.send(fail_silently=False)
+                    sent += 1
+                except Exception as exc:
+                    errors.append(f'{recipient}: {exc}')
 
             obj.sent_count = sent
             obj.sent_at = timezone.now()
             obj.save(update_fields=['sent_count', 'sent_at'])
-            messages.success(request, f'Рассылка отправлена {sent} подписчикам.')
+            if sent:
+                messages.success(request, f'Рассылка отправлена {sent} подписчикам.')
+            if errors:
+                messages.error(request, 'Ошибка отправки: ' + '; '.join(errors[:3]))
 
 
 @admin.register(Review)

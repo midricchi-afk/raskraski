@@ -204,6 +204,13 @@ def submit_review(request):
                 text=text,
                 is_published=False,
             )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
+            )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
     key = str(product.id)
@@ -226,6 +233,13 @@ def submit_review(request):
                 rating=rating,
                 text=text,
                 is_published=False,
+            )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
             )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
@@ -252,6 +266,13 @@ def submit_review(request):
                 rating=rating,
                 text=text,
                 is_published=False,
+            )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
             )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
@@ -281,6 +302,13 @@ def submit_review(request):
                 text=text,
                 is_published=False,
             )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
+            )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
 
@@ -305,6 +333,13 @@ def submit_review(request):
                 rating=rating,
                 text=text,
                 is_published=False,
+            )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
             )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
@@ -418,6 +453,13 @@ def submit_review(request):
                 text=text,
                 is_published=False,
             )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
+            )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
 
@@ -439,6 +481,13 @@ def submit_review(request):
                 text=text,
                 is_published=False,
             )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
+            )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')
 
@@ -458,6 +507,13 @@ def submit_review(request):
                 rating=rating,
                 text=text,
                 is_published=False,
+            )
+            send_mail(
+                f"Новый отзыв на модерацию от {author_name[:80]} — Puzzle Garden",
+                f"Имя: {author_name}\nОценка: {rating}/5\nОтзыв:\n{text}\n\nОдобрить отзыв можно в админке (/admin/store/review/).",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
             )
             messages.success(request, "Спасибо! Ваш отзыв отправлен на модерацию. / Thank you! Your review has been submitted for moderation.")
     return redirect('/#reviews')

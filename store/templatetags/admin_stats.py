@@ -1,6 +1,6 @@
 from django import template
 
-from store.models import PdfDownload, SiteVisit, Subscriber
+from store.models import PdfDownload, Review, SiteVisit, Subscriber
 
 register = template.Library()
 
@@ -16,6 +16,10 @@ def get_admin_dashboard_stats():
         Subscriber.objects.select_related("pack")
         .order_by("-created_at")[:5]
     )
+    pending_reviews = list(
+        Review.objects.filter(is_published=False).order_by("-created_at")[:5]
+    )
+    pending_reviews_count = Review.objects.filter(is_published=False).count()
 
     return {
         "visits_count": visits_count,
@@ -25,6 +29,8 @@ def get_admin_dashboard_stats():
         "downloads_pct": round((downloads_count / max_val) * 100),
         "leads_pct": round((leads_count / max_val) * 100),
         "leads": leads,
+        "pending_reviews": pending_reviews,
+        "pending_reviews_count": pending_reviews_count,
     }
 
 

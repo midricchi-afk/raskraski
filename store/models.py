@@ -164,6 +164,11 @@ class NewsletterCampaign(models.Model):
     subject = models.CharField('Тема письма', max_length=200)
     body = models.TextField('Текст письма')
     attachment = models.FileField('Файл (PDF или JPG)', upload_to='newsletters', blank=True)
+    recipients = models.ManyToManyField(
+        Subscriber,
+        blank=True,
+        verbose_name='Выбрать подписчиков (если никого не выбирать — отправится всем)',
+    )
     sent_count = models.PositiveIntegerField('Отправлено получателям', default=0, editable=False)
     sent_at = models.DateTimeField('Дата отправки', null=True, blank=True, editable=False)
     created_at = models.DateTimeField('Создано', auto_now_add=True)
