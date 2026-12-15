@@ -13,10 +13,16 @@ from decimal import Decimal
 import io
 import re
 
-from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, Product, Purchase, Subscriber
+from .models import Article, FreePack, HomepageVisuals, Order, OrderItem, PdfDownload, Product, Purchase, SiteVisit, Subscriber
 
 
 def home(request):
+    if not request.session.get("visited_home"):
+        if not request.session.session_key:
+            request.session.save()
+        SiteVisit.objects.create(session_key=request.session.session_key or "", path=request.path)
+        request.session["visited_home"] = True
+
     free_packs = FreePack.objects.filter(is_active=True)
     kitten_free_pack = free_packs.filter(
         Q(audience__icontains="4–8")
@@ -87,6 +93,14 @@ def subscribe(request, pack_id):
         consent = request.POST.get("consent") == "on"
         if email and consent:
             Subscriber.objects.get_or_create(email=email, defaults={"consent": True, "pack": pack})
+            PdfDownload.objects.create(pack=pack, email=email)
+            send_mail(
+                f"Новый лид (бесплатный PDF): {pack.title} — Puzzle Garden",
+                f"Пользователь скачал бесплатный PDF.\nEmail: {email}\nКнига: {pack.title}",
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.STORE_EMAIL],
+                fail_silently=True,
+            )
             if pack.pdf_data:
                 filename = pack.pdf_filename or f"{pack.title}.pdf"
                 return FileResponse(io.BytesIO(bytes(pack.pdf_data)), as_attachment=True, filename=filename)

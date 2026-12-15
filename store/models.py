@@ -140,6 +140,26 @@ class Subscriber(models.Model):
         verbose_name_plural = 'Подписчики'
 
 
+class SiteVisit(models.Model):
+    session_key = models.CharField(max_length=64, blank=True)
+    path = models.CharField(max_length=255, default='/')
+    created_at = models.DateTimeField('Дата посещения', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Посещение сайта'
+        verbose_name_plural = 'Посещения сайта'
+
+
+class PdfDownload(models.Model):
+    pack = models.ForeignKey(FreePack, on_delete=models.SET_NULL, null=True, blank=True, verbose_name='Бесплатный набор')
+    email = models.EmailField('E-mail')
+    created_at = models.DateTimeField('Дата скачивания', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Скачивание PDF'
+        verbose_name_plural = 'Скачивания PDF'
+
+
 class Purchase(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="purchases", verbose_name='Пользователь')
     product = models.ForeignKey(Product, on_delete=models.CASCADE, verbose_name='\u041a\u043d\u0438\u0433\u0430')

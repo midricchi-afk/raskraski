@@ -1,0 +1,61 @@
+{% extends "admin/index.html" %}
+{% load admin_stats %}
+
+{% block content %}
+{% get_admin_dashboard_stats as stats %}
+<div style="margin-bottom: 24px; padding: 18px 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+  <h2 style="margin: 0 0 14px; font-size: 16px;">Статистика сайта и лиды</h2>
+
+  <div style="display: grid; gap: 12px; margin-bottom: 20px;">
+    <div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+        <strong>Посещения сайта</strong>
+        <span>{{ stats.visits_count }}</span>
+      </div>
+      <div style="height: 18px; background: #f1f1f1; border-radius: 6px; overflow: hidden;">
+        <div style="height: 100%; width: {{ stats.visits_pct }}%; background: #417690; min-width: {% if stats.visits_count %}6px{% else %}0{% endif %};"></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+        <strong>Скачивания PDF</strong>
+        <span>{{ stats.downloads_count }}</span>
+      </div>
+      <div style="height: 18px; background: #f1f1f1; border-radius: 6px; overflow: hidden;">
+        <div style="height: 100%; width: {{ stats.downloads_pct }}%; background: #315f4d; min-width: {% if stats.downloads_count %}6px{% else %}0{% endif %};"></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+        <strong>Лиды (подписчики)</strong>
+        <span>{{ stats.leads_count }}</span>
+      </div>
+      <div style="height: 18px; background: #f1f1f1; border-radius: 6px; overflow: hidden;">
+        <div style="height: 100%; width: {{ stats.leads_pct }}%; background: #c88ea0; min-width: {% if stats.leads_count %}6px{% else %}0{% endif %};"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+    <h3 style="margin: 0; font-size: 14px;">Последние лиды</h3>
+    <a href="{% url 'admin:store_subscriber_changelist' %}" style="font-size: 13px;">Все лиды ({{ stats.leads_count }}) &rarr;</a>
+  </div>
+
+  {% if stats.leads %}
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      {% for lead in stats.leads %}
+      <a href="{% url 'admin:store_subscriber_change' lead.pk %}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 6px; text-decoration: none; color: inherit; background: #fafafa;">
+        <span><strong>{{ lead.email }}</strong>{% if lead.pack %} &mdash; {{ lead.pack.title }}{% endif %}</span>
+        <span style="font-size: 12px; color: #666; white-space: nowrap;">{{ lead.created_at|date:"d.m.Y H:i" }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="margin: 0; color: #666; font-size: 13px;">Лидов пока нет.</p>
+  {% endif %}
+</div>
+
+{{ block.super }}
+{% endblock %}
