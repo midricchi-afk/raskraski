@@ -4,7 +4,7 @@
     <div class="book-gallery" data-book-gallery data-base="{% static 'book3/' %}">
       <div class="book-gallery-frame">
         <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
-          <img data-gallery-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Challenging maze book for teens and adults — cat shaped mazes printable PDF">
+          <img data-gallery-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="The Cat Shape Maze Book — hard geometric cat-shaped mazes for teens and adults">
           <span class="book-gallery-zoom" aria-hidden="true">+</span>
         </button>
         <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
@@ -13,18 +13,18 @@
       </div>
       <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
       <template data-gallery-sources>
-        <img data-gallery-source src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Обложка книги «Лабиринты в форме кошек»">
+        <img data-gallery-source src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="The Cat Shape Maze Book cover for teens and adults">
         {% if product.previews.exists %}
-          {% for preview in product.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+          {% for preview in product.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="intricate cat shaped maze page from The Cat Shape Maze Book {{ forloop.counter }}">{% endfor %}
         {% else %}
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (29).png' %}" alt="Страница книги 1">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (30).png' %}" alt="Страница книги 2">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (31).png' %}" alt="Правила прохождения лабиринтов">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (32).png' %}" alt="Пример кошачьего лабиринта 1">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (33).png' %}" alt="Пример кошачьего лабиринта 2">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (34).png' %}" alt="Пример кошачьего лабиринта 3">
-          <img data-gallery-source src="{% static 'book3/Добавить заголовок (55).png' %}" alt="Пример кошачьего лабиринта 4">
-          <img data-gallery-source src="{% static 'book3/Добавить заголовок (56).png' %}" alt="Пример кошачьего лабиринта 5">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (29).png' %}" alt="The Cat Shape Maze Book interior introduction page 1">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (30).png' %}" alt="Multi-grid cat mazes for expert solvers overview page 2">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (31).png' %}" alt="How to solve intricate cat-shaped mazes rules page">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (32).png' %}" alt="intricate cat shaped maze page from The Cat Shape Maze Book 1">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (33).png' %}" alt="honeycomb and triangle grid cat shaped maze page 2">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (34).png' %}" alt="hard geometric cat shaped maze for adults page 3">
+          <img data-gallery-source src="{% static 'book3/Добавить заголовок (55).png' %}" alt="intricate cat shaped maze page from The Cat Shape Maze Book 4">
+          <img data-gallery-source src="{% static 'book3/Добавить заголовок (56).png' %}" alt="free printable hard cat maze page preview 5">
         {% endif %}
       </template>
     </div>
@@ -40,19 +40,19 @@
       </div>
     </details>
     <div class="kitten-sale-price">
-      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</p>
-      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</p>
+      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
+      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
     </div>
     <div class="product-actions">
-      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</a>
-      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% endif %}
+      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>
+      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% endif %}
       <a class="button book-buy-button" href="{{ product.amazon_url|default:'https://www.amazon.com/dp/B0HGCWQN9G' }}" target="_blank" rel="noopener noreferrer" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>
     </div>
   </div>
   <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
     <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
     <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
-    <img data-lightbox-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Обложка книги «Лабиринты в форме кошек»">
+    <img data-lightbox-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="The Cat Shape Maze Book cover for teens and adults">
     <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
     <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 9</span>
   </dialog>

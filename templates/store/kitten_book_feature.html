@@ -4,7 +4,7 @@
     <div class="book-gallery" data-book-gallery data-base="{% static 'book/' %}">
       <div class="book-gallery-frame">
         <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
-          <img data-gallery-image src="{% if kitten_free_pack and kitten_free_pack.cover %}{{ kitten_free_pack.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Обложка книги «Приключения в саду котят»">
+          <img data-gallery-image src="{% if kitten_free_pack and kitten_free_pack.cover %}{{ kitten_free_pack.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Free printable I Spy and scissor skills worksheets PDF from Kittens Garden Adventures">
           <span class="book-gallery-zoom" aria-hidden="true">+</span>
         </button>
         <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
@@ -13,11 +13,11 @@
       </div>
       <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
       <template data-gallery-sources>
-        <img data-gallery-source src="{% if kitten_free_pack and kitten_free_pack.cover %}{{ kitten_free_pack.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Обложка книги «Приключения в саду котят»">
+        <img data-gallery-source src="{% if kitten_free_pack and kitten_free_pack.cover %}{{ kitten_free_pack.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Kittens Garden Adventures 3-in-1 activity book cover">
         {% if kitten_free_pack and kitten_free_pack.previews.exists %}
-          {% for preview in kitten_free_pack.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+          {% for preview in kitten_free_pack.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Free printable I Spy and scissor skills page {{ forloop.counter }}">{% endfor %}
         {% else %}
-          <img data-gallery-source src="{% static 'book/2.png' %}" alt="Страница 1"><img data-gallery-source src="{% static 'book/3.png' %}" alt="Страница 2"><img data-gallery-source src="{% static 'book/4.png' %}" alt="Страница 3"><img data-gallery-source src="{% static 'book/5.png' %}" alt="Страница 4"><img data-gallery-source src="{% static 'book/6.png' %}" alt="Страница 5"><img data-gallery-source src="{% static 'book/7.png' %}" alt="Страница 6"><img data-gallery-source src="{% static 'book/8.png' %}" alt="Страница 7">
+          <img data-gallery-source src="{% static 'book/2.png' %}" alt="Free printable I Spy puzzle page 1 from Kittens Garden Adventures"><img data-gallery-source src="{% static 'book/3.png' %}" alt="Free printable garden mazes worksheet page 2"><img data-gallery-source src="{% static 'book/4.png' %}" alt="Free printable scissor skills cut and assemble worksheet page 3"><img data-gallery-source src="{% static 'book/5.png' %}" alt="Kittens Garden Adventures preschool activity page 4"><img data-gallery-source src="{% static 'book/6.png' %}" alt="Kittens Garden Adventures quiet time travel activity page 5"><img data-gallery-source src="{% static 'book/7.png' %}" alt="Kittens Garden Adventures kindergarten learning page 6"><img data-gallery-source src="{% static 'book/8.png' %}" alt="Kittens Garden Adventures free PDF sample page 7">
         {% endif %}
       </template>
     </div>
@@ -41,7 +41,7 @@
   <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
     <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
     <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
-    <img data-lightbox-image src="{% static 'book/1.png' %}" alt="Обложка книги «Приключения в саду котят»">
+    <img data-lightbox-image src="{% static 'book/1.png' %}" alt="Kittens Garden Adventures free printable PDF cover">
     <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
     <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 8</span>
   </dialog>

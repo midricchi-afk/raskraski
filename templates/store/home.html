@@ -1,11 +1,11 @@
 {% extends 'store/base.html' %}
 {% load static store_text %}
 {% block body_class %}home-page{% endblock %}
-{% block title %}{% if page_lang == 'ru' %}Развивающие книги и тетради PDF 3–6 лет, лабиринты и головоломки | Puzzle Garden{% else %}Printable Activity Books for Kids PDF & Print at Home Workbooks | Puzzle Garden{% endif %}{% endblock %}
-{% block meta_description %}{% if page_lang == 'ru' %}Скачивайте развивающие книги и тетради PDF для детей 3–6 лет, логические дорожки, лабиринты и головоломки для печати — творческие игры без экранов.{% else %}Instant download kids workbooks, printable activity books for kids PDF, and educational activity books ages 3-6. Kids puzzle and coloring PDF—print at home.{% endif %}{% endblock %}
+{% block title %}{% if page_lang == 'ru' %}Развивающие книги и тетради PDF 3–6 лет, лабиринты и головоломки | Puzzle Garden{% else %}Free Printable Logic Puzzles PDF, Mazes &amp; Activity Books | Puzzle Garden{% endif %}{% endblock %}
+{% block meta_description %}{% if page_lang == 'ru' %}Скачивайте развивающие книги и тетради PDF для детей 3–6 лет, логические дорожки, лабиринты и головоломки для печати — творческие игры без экранов.{% else %}Download free printable logic puzzles PDF, free printable mazes for adults and kids, and screen-free activity books for kids and adults by Clare Freeman and Valeriia Samodelko.{% endif %}{% endblock %}
 {% block content %}
 <div class="header-banner{% if homepage_visuals and homepage_visuals.header_banner %} header-banner-custom{% endif %}" data-water-banner aria-label="Pastel rainbow, sleeping cat, fox, and flowers">
-  <img src="{% if homepage_visuals and homepage_visuals.header_banner %}{{ homepage_visuals.header_banner.url }}{% else %}{% static 'header pazzle.png' %}{% endif %}" alt="Иллюстрация шапки Puzzle Garden">
+  <img src="{% if homepage_visuals and homepage_visuals.header_banner %}{{ homepage_visuals.header_banner.url }}{% else %}{% static 'header pazzle.png' %}{% endif %}" alt="Puzzle Garden Pro hand-drawn activity books and puzzles banner">
   {% if not homepage_visuals or not homepage_visuals.header_banner %}
   <img class="wind-peony" src="{% static 'peony.png' %}" alt="" aria-hidden="true">
   <img class="header-snail" src="{% static 'ulitka.png' %}" alt="" aria-hidden="true">
@@ -31,7 +31,7 @@
       {% if homepage_visuals and homepage_visuals.free_preview_one %}
       <img src="{{ homepage_visuals.free_preview_one.url }}" alt="A mother and child solving a printed puzzle together" loading="eager">
       {% else %}
-        <img src="{% static 'primer3.png' %}" alt="Пример страницы авторской головоломки" loading="eager">
+        <img src="{% static 'primer3.png' %}" alt="Free printable logic puzzles PDF and hand-drawn activity page example" loading="eager">
       {% endif %}
       {% if homepage_visuals and homepage_visuals.free_preview_two %}
       <img src="{{ homepage_visuals.free_preview_two.url }}" alt="A mother and child working through a puzzle activity book" loading="eager">
@@ -44,12 +44,12 @@
   <div class="hero-art" aria-label="Puzzle book preview">
     <img class="book-preview-backdrop hero-kitten-backdrop" src="{% static 'kitten-hero.webp' %}" alt="Kittens' Garden Adventures illustration">
     {% if homepage_visuals and homepage_visuals.book_preview_one %}
-    <img class="hero-book-image hero-book-image-one" src="{{ homepage_visuals.book_preview_one.url }}" alt="Book preview one">
+    <img class="hero-book-image hero-book-image-one" src="{{ homepage_visuals.book_preview_one.url }}" alt="The Cat Shape Maze Book hard geometric mazes for adults preview">
     {% else %}
     <img class="hero-book-image hero-book-image-one" src="{% static '1book.jpg' %}" alt="The Cat Shape Maze Book preview">
     {% endif %}
     {% if homepage_visuals and homepage_visuals.book_preview_two %}
-    <img class="hero-book-image hero-book-image-two" src="{{ homepage_visuals.book_preview_two.url }}" alt="Book preview two">
+    <img class="hero-book-image hero-book-image-two" src="{{ homepage_visuals.book_preview_two.url }}" alt="Logic Paths Connect and Count preschool activity book preview">
     {% else %}
     <img class="hero-book-image hero-book-image-two" src="{% static 'book2.jpg' %}" alt="Logic Paths: Connect and Count book preview">
     {% endif %}
@@ -59,7 +59,7 @@
 <section class="section" id="books">
   <div class="section-heading has-section-icon"><div><span class="eyebrow" data-en="The collection" data-ru="&#1050;&#1086;&#1083;&#1083;&#1077;&#1082;&#1094;&#1080;&#1103;">The collection</span><h2 data-en="Choose a book" data-ru="Выберите книгу">{% if page_lang == 'ru' %}Выберите книгу{% else %}Choose a book{% endif %}</h2></div><img class="section-heading-icon section-heading-icon--books" src="{% static 'pica.png' %}" alt="" aria-hidden="true"></div>
   <p style="margin: -14px 0 6px; color: var(--ink); font-size: 15px; font-weight: 700;" data-en="Printable Activity Books for Kids PDF &amp; Print at Home Workbooks" data-ru="Развивающие книги и тетради PDF 3–6 лет, лабиринты, логические дорожки и головоломки для печати">{% if page_lang == 'ru' %}Развивающие книги и тетради PDF 3–6 лет, лабиринты, логические дорожки и головоломки для печати{% else %}Printable Activity Books for Kids PDF &amp; Print at Home Workbooks{% endif %}</p>
-  <p class="books-seo-intro" style="margin: 0 0 20px; color: var(--muted); max-width: 820px; font-size: 14px; line-height: 1.5;" data-en="Explore instant download kids workbooks and educational activity books ages 3–6. Each print at home activity book and kids puzzle and coloring PDF is hand-illustrated for screen-free fun, focus, and creative learning—available as a $3 PDF or $6 Amazon paperback." data-ru="Авторские иллюстрированные развивающие книги, логические дорожки, лабиринты и головоломки для детей 3–6 лет, подростков и взрослых — в удобном формате PDF для печати дома или в бумажном издании на Amazon.">{% if page_lang == 'ru' %}Авторские иллюстрированные развивающие книги, логические дорожки, лабиринты и головоломки для детей 3–6 лет, подростков и взрослых — в удобном формате PDF для печати дома или в бумажном издании на Amazon.{% else %}Explore instant download kids workbooks and educational activity books ages 3–6. Each print at home activity book and kids puzzle and coloring PDF is hand-illustrated for screen-free fun, focus, and creative learning—available as a $3 PDF or $6 Amazon paperback.{% endif %}</p>
+  <p class="books-seo-intro" style="margin: 0 0 20px; color: var(--muted); max-width: 820px; font-size: 14px; line-height: 1.5;" data-en="Explore instant download kids workbooks and educational activity books ages 3–6. Each print at home activity book and kids puzzle and coloring PDF is hand-illustrated for screen-free fun, focus, and creative learning—available as an $8.99 PDF or $12.99 Amazon paperback." data-ru="Авторские иллюстрированные развивающие книги, логические дорожки, лабиринты и головоломки для детей 3–6 лет, подростков и взрослых — в удобном формате PDF для печати дома или в бумажном издании на Amazon.">{% if page_lang == 'ru' %}Авторские иллюстрированные развивающие книги, логические дорожки, лабиринты и головоломки для детей 3–6 лет, подростков и взрослых — в удобном формате PDF для печати дома или в бумажном издании на Amazon.{% else %}Explore instant download kids workbooks and educational activity books ages 3–6. Each print at home activity book and kids puzzle and coloring PDF is hand-illustrated for screen-free fun, focus, and creative learning—available as an $8.99 PDF or $12.99 Amazon paperback.{% endif %}</p>
   <div class="product-grid">
     {% for product in products %}
         {% if kitten_product and product.id == kitten_product.id %}
@@ -75,10 +75,10 @@
           <span class="tag">{{ product.audience }}</span><h3>{{ product.title }}</h3><p>{{ product.description|first_sentence }}</p>
           <details class="book-info-details"><summary data-en="Book description and details" data-ru="Описание и характеристики книги">Описание и характеристики книги</summary><div class="book-details-content"><p>{{ product.description }}</p>{% if product.details %}<div>{{ product.details|linebreaksbr }}</div>{% endif %}</div></details>
         {% if product.previews.exists %}<div class="previews">{% for preview in product.previews.all|slice:':3' %}<img src="{{ preview.image.url }}" alt="Inside page preview">{% endfor %}</div>{% endif %}
-        <p class="product-price-line"><span data-en="Paperback:" data-ru="&#1041;&#1091;&#1084;&#1072;&#1078;&#1085;&#1072;&#1103; &#1082;&#1085;&#1080;&#1075;&#1072;:">Paperback:</span> {{ product.price|floatformat:'0' }}{{ product.currency_symbol }} &middot; <span>PDF:</span> {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</p>
+        <p class="product-price-line"><span data-en="Paperback:" data-ru="&#1041;&#1091;&#1084;&#1072;&#1078;&#1085;&#1072;&#1103; &#1082;&#1085;&#1080;&#1075;&#1072;:">Paperback:</span> {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }} &middot; <span>PDF:</span> {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
         <div class="product-actions">
-            <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</a>
-            {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% endif %}
+            <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>
+            {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% endif %}
             {% if product.amazon_url %}<a class="button book-buy-button" href="{{ product.amazon_url }}" target="_blank" rel="noopener" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>{% endif %}
         </div>
       </div>
@@ -103,7 +103,7 @@
   <div class="reviews-grid">
     <article class="review-card">
       <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p data-en="We grabbed the $3 PDF first to test a couple of pages, and ended up ordering the paperback too. The illustrations are super sweet without being overly cluttered, which makes it really easy for my daughter to stay inside the lines. Having the PDF is a lifesaver—whenever she wants to color the same garden kitten again in different colors, I just print another sheet." data-ru="Сначала взяли PDF за $3, чтобы попробовать пару страниц, а в итоге заказали и бумажную книгу. Иллюстрации очень милые и не перегруженные деталями, поэтому дочке легко раскрашивать аккуратно. PDF — настоящее спасение: когда она хочет снова раскрасить того же котёнка в других цветах, я просто печатаю ещё один лист.">We grabbed the $3 PDF first to test a couple of pages, and ended up ordering the paperback too. The illustrations are super sweet without being overly cluttered, which makes it really easy for my daughter to stay inside the lines. Having the PDF is a lifesaver—whenever she wants to color the same garden kitten again in different colors, I just print another sheet.</p>
+      <p data-en="We grabbed the $8.99 PDF first to test a couple of pages, and ended up ordering the paperback too. The illustrations are super sweet without being overly cluttered, which makes it really easy for my daughter to stay inside the lines. Having the PDF is a lifesaver—whenever she wants to color the same garden kitten again in different colors, I just print another sheet." data-ru="Сначала взяли PDF за $8.99, чтобы попробовать пару страниц, а в итоге заказали и бумажную книгу. Иллюстрации очень милые и не перегруженные деталями, поэтому дочке легко раскрашивать аккуратно. PDF — настоящее спасение: когда она хочет снова раскрасить того же котёнка в других цветах, я просто печатаю ещё один лист.">We grabbed the $8.99 PDF first to test a couple of pages, and ended up ordering the paperback too. The illustrations are super sweet without being overly cluttered, which makes it really easy for my daughter to stay inside the lines. Having the PDF is a lifesaver—whenever she wants to color the same garden kitten again in different colors, I just print another sheet.</p>
       <strong class="review-author">Claire Bennett</strong>
     </article>
 
@@ -175,8 +175,8 @@
   <div class="author-photo-slider" data-author-slider aria-label="Фотографии примеров головоломок">
     <div class="author-photo-viewport">
       <div class="author-photo-track" data-author-track>
-        <img src="{% static 'primer3.png' %}" alt="Пример авторской головоломки, фото 1">
-        <img src="{% static 'primer 4.png' %}" alt="Пример авторской головоломки, фото 2">
+        <img src="{% static 'primer3.png' %}" alt="Hand-drawn screen-free puzzle activity book page example 1">
+        <img src="{% static 'primer 4.png' %}" alt="Hand-drawn screen-free puzzle activity book page example 2">
       </div>
     </div>
     <button class="author-photo-arrow author-photo-prev" type="button" data-author-prev aria-label="Предыдущее фото">&#8249;</button>
@@ -242,8 +242,8 @@
       <p data-en="Logic Paths: Connect &amp; Count focuses on fine motor skills tracing, number sequences (1–4+), and homeschool logic games for kindergarten and preschool learners." data-ru="Книга «Логические дорожки» развивает мелкую моторику, ранний счёт и логическое мышление в игровой форме для дошкольников.">Logic Paths: Connect &amp; Count focuses on fine motor skills tracing, number sequences (1–4+), and homeschool logic games for kindergarten and preschool learners.</p>
     </details>
     <details>
-      <summary data-en="What is the difference between the $3 instant-download PDF and $6 Amazon paperback?" data-ru="В чём разница между PDF за $3 и бумажной книгой на Amazon за $6?">What is the difference between the $3 instant-download PDF and $6 Amazon paperback?</summary>
-      <p data-en="The $3 PDF gives you instant digital access to print unlimited copies at home whenever your child wants to redo a page, while the $6 Amazon paperback is a full-color printed 8.5 × 11 inch book shipped to your door." data-ru="PDF за $3 позволяет мгновенно скачать файл и печатать страницы дома сколько угодно раз, а бумажная книга за $6 на Amazon — это готовое полноцветное печатное издание.">The $3 PDF gives you instant digital access to print unlimited copies at home whenever your child wants to redo a page, while the $6 Amazon paperback is a full-color printed 8.5 × 11 inch book shipped to your door.</p>
+      <summary data-en="What is the difference between the $8.99 instant-download PDF and $12.99 Amazon paperback?" data-ru="В чём разница между PDF за $8.99 и бумажной книгой на Amazon за $12.99?">What is the difference between the $8.99 instant-download PDF and $12.99 Amazon paperback?</summary>
+      <p data-en="The $8.99 PDF gives you instant digital access to print unlimited copies at home whenever your child wants to redo a page, while the $12.99 Amazon paperback is a full-color printed 8.5 × 11 inch book shipped to your door." data-ru="PDF за $8.99 позволяет мгновенно скачать файл и печатать страницы дома сколько угодно раз, а бумажная книга за $12.99 на Amazon — это готовое полноцветное печатное издание.">The $8.99 PDF gives you instant digital access to print unlimited copies at home whenever your child wants to redo a page, while the $12.99 Amazon paperback is a full-color printed 8.5 × 11 inch book shipped to your door.</p>
     </details>
     <details>
       <summary data-en="What is the difficulty level of &quot;The Cat Shape Maze Book&quot; for teens and adults?" data-ru="Какой уровень сложности у книги «Лабиринты в форме кошек»?">What is the difficulty level of &quot;The Cat Shape Maze Book&quot; for teens and adults?</summary>
@@ -263,20 +263,25 @@
       "url": "{{ request.build_absolute_uri }}",
       "publisher": {
         "@type": "Organization",
-        "name": "Puzzle Garden"
-      }
+        "name": "Puzzle Garden Pro",
+        "alternateName": "Puzzle Garden"
+      },
+      "author": [
+        { "@type": "Person", "name": "Valeriia Samodelko" },
+        { "@type": "Person", "name": "Clare Freeman" }
+      ]
     },
     {
       "@type": ["Book", "Product"],
       "name": "Kittens' Garden Adventures",
       "description": "Playful I-Spy puzzles, mazes, and creative activities invite children to explore the kittens' garden away from screens.",
       "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'book/1.png' %}",
-      "typicalAgeRange": "3-6",
-      "author": { "@type": "Person", "name": "Claire Freeman" },
-      "publisher": { "@type": "Organization", "name": "Puzzle Garden" },
+      "typicalAgeRange": "4-8",
+      "author": { "@type": "Person", "name": "Clare Freeman" },
+      "publisher": { "@type": "Organization", "name": "Puzzle Garden Pro" },
       "offers": [
-        { "@type": "Offer", "name": "PDF", "price": "3.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Paperback", "price": "6.00", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HT82P3XJ", "availability": "https://schema.org/InStock" }
+        { "@type": "Offer", "name": "PDF", "price": "{% if kitten_product %}{{ kitten_product.pdf_price|floatformat:'-2u' }}{% else %}8.99{% endif %}", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "{% if kitten_product %}{{ kitten_product.price|floatformat:'-2u' }}{% else %}12.99{% endif %}", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HT82P3XJ", "availability": "https://schema.org/InStock" }
       ]
     },
     {
@@ -286,10 +291,10 @@
       "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'book2/9.png' %}",
       "typicalAgeRange": "3-6",
       "author": { "@type": "Person", "name": "Valeriia Samodelko" },
-      "publisher": { "@type": "Organization", "name": "Puzzle Garden" },
+      "publisher": { "@type": "Organization", "name": "Puzzle Garden Pro" },
       "offers": [
-        { "@type": "Offer", "name": "PDF", "price": "3.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Paperback", "price": "6.00", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGB6K6CG", "availability": "https://schema.org/InStock" }
+        { "@type": "Offer", "name": "PDF", "price": "{% if logic_paths_product %}{{ logic_paths_product.pdf_price|floatformat:'-2u' }}{% else %}8.99{% endif %}", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "{% if logic_paths_product %}{{ logic_paths_product.price|floatformat:'-2u' }}{% else %}12.99{% endif %}", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGB6K6CG", "availability": "https://schema.org/InStock" }
       ]
     },
     {
@@ -297,13 +302,13 @@
       "name": "The Cat Shape Maze Book",
       "description": "34 challenging expert-level cat-shaped grid mazes with false entrances, clever traps, and complete solutions.",
       "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'book3/Добавить заголовок (54).png' %}",
-      "author": { "@type": "Person", "name": "Claire Freeman" },
-      "publisher": { "@type": "Organization", "name": "Puzzle Garden" },
+      "author": { "@type": "Person", "name": "Clare Freeman" },
+      "publisher": { "@type": "Organization", "name": "Puzzle Garden Pro" },
       "offers": [
-        { "@type": "Offer", "name": "PDF", "price": "3.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Paperback", "price": "6.00", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGCWQN9G", "availability": "https://schema.org/InStock" }
+        { "@type": "Offer", "name": "PDF", "price": "{% if cat_shape_product %}{{ cat_shape_product.pdf_price|floatformat:'-2u' }}{% else %}8.99{% endif %}", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "{% if cat_shape_product %}{{ cat_shape_product.price|floatformat:'-2u' }}{% else %}12.99{% endif %}", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGCWQN9G", "availability": "https://schema.org/InStock" }
       ]
-    }
+    },
     {
       "@type": "FAQPage",
       "mainEntity": [
@@ -329,8 +334,8 @@
         },
         {
           "@type": "Question",
-          "name": "What is the difference between the $3 instant-download PDF and $6 Amazon paperback?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The $3 PDF gives you instant digital access to print unlimited copies at home, while the $6 Amazon paperback is a full-color printed 8.5 x 11 inch book." }
+          "name": "What is the difference between the $8.99 instant-download PDF and $12.99 Amazon paperback?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The $8.99 PDF gives you instant digital access to print unlimited copies at home, while the $12.99 Amazon paperback is a full-color printed 8.5 x 11 inch book." }
         },
         {
           "@type": "Question",

@@ -4,7 +4,7 @@
     <div class="book-gallery" data-book-gallery data-base="{% static 'book/' %}">
       <div class="book-gallery-frame">
         <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
-          <img data-gallery-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Cute kitten coloring book PDF — cat coloring and activity pages printable ages 3-6">
+          <img data-gallery-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Kittens Garden Adventures 3-in-1 I Spy, garden mazes and scissor skills activity book ages 4-8">
           <span class="book-gallery-zoom" aria-hidden="true">+</span>
         </button>
         <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
@@ -13,11 +13,11 @@
       </div>
       <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
       <template data-gallery-sources>
-        <img data-gallery-source src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="{{ product.title }}">
+        <img data-gallery-source src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Kittens Garden Adventures 3-in-1 activity book cover">
         {% if product.previews.exists %}
-          {% for preview in product.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+          {% for preview in product.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Kittens Garden Adventures I Spy and scissor skills page {{ forloop.counter }}">{% endfor %}
         {% else %}
-          <img data-gallery-source src="{% static 'book/2.png' %}" alt="Страница 1"><img data-gallery-source src="{% static 'book/3.png' %}" alt="Страница 2"><img data-gallery-source src="{% static 'book/4.png' %}" alt="Страница 3"><img data-gallery-source src="{% static 'book/5.png' %}" alt="Страница 4"><img data-gallery-source src="{% static 'book/6.png' %}" alt="Страница 5"><img data-gallery-source src="{% static 'book/7.png' %}" alt="Страница 6"><img data-gallery-source src="{% static 'book/8.png' %}" alt="Страница 7">
+          <img data-gallery-source src="{% static 'book/2.png' %}" alt="Kittens Garden Adventures I Spy seek and count puzzle page 1"><img data-gallery-source src="{% static 'book/3.png' %}" alt="Kittens Garden Adventures garden mazes activity page 2"><img data-gallery-source src="{% static 'book/4.png' %}" alt="Kittens Garden Adventures scissor skills cut and assemble page 3"><img data-gallery-source src="{% static 'book/5.png' %}" alt="Kittens Garden Adventures preschool activity page 4"><img data-gallery-source src="{% static 'book/6.png' %}" alt="Kittens Garden Adventures quiet time travel activity page 5"><img data-gallery-source src="{% static 'book/7.png' %}" alt="Kittens Garden Adventures kindergarten learning page 6"><img data-gallery-source src="{% static 'book/8.png' %}" alt="Kittens Garden Adventures printable PDF sample page 7">
         {% endif %}
       </template>
     </div>
@@ -32,19 +32,19 @@
       </div>
     </details>
     <div class="kitten-sale-price">
-      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</p>
-      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</p>
+      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
+      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
     </div>
     <div class="product-actions">
-      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'0' }}{{ product.currency_symbol }}</a>
-      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'0' }}{{ product.currency_symbol }}</a>{% endif %}
+      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>
+      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% endif %}
       <a class="button book-buy-button" href="{{ product.amazon_url|default:'https://www.amazon.com/dp/B0HT82P3XJ' }}" target="_blank" rel="noopener noreferrer" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>
     </div>
   </div>
   <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
     <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
     <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
-    <img data-lightbox-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="{{ product.title }}">
+    <img data-lightbox-image src="{% if product.cover %}{{ product.cover.url }}{% else %}{% static 'book/1.png' %}{% endif %}" alt="Kittens Garden Adventures 3-in-1 activity book ages 4-8">
     <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
     <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 8</span>
   </dialog>

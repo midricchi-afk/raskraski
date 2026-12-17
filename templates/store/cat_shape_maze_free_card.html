@@ -4,7 +4,7 @@
     <div class="book-gallery" data-book-gallery data-base="{% static 'book3/' %}">
       <div class="book-gallery-frame">
         <button class="book-gallery-open" type="button" data-gallery-open aria-label="Открыть изображение книги">
-          <img data-gallery-image src="{% if cat_shape_free_pack and cat_shape_free_pack.cover %}{{ cat_shape_free_pack.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Обложка книги «Лабиринты в форме кошек»">
+          <img data-gallery-image src="{% if cat_shape_free_pack and cat_shape_free_pack.cover %}{{ cat_shape_free_pack.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Free printable hard mazes for adults PDF from The Cat Shape Maze Book">
           <span class="book-gallery-zoom" aria-hidden="true">+</span>
         </button>
         <button class="book-gallery-arrow book-gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее изображение">&#8249;</button>
@@ -13,18 +13,18 @@
       </div>
       <p class="book-gallery-hint" data-en="Cover and page previews" data-ru="Обложка и страницы книги">Обложка и страницы книги</p>
       <template data-gallery-sources>
-        <img data-gallery-source src="{% if cat_shape_free_pack and cat_shape_free_pack.cover %}{{ cat_shape_free_pack.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Обложка книги «Лабиринты в форме кошек»">
+        <img data-gallery-source src="{% if cat_shape_free_pack and cat_shape_free_pack.cover %}{{ cat_shape_free_pack.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="The Cat Shape Maze Book free printable hard mazes PDF cover">
         {% if cat_shape_free_pack and cat_shape_free_pack.previews.exists %}
-          {% for preview in cat_shape_free_pack.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="Страница книги {{ forloop.counter }}">{% endfor %}
+          {% for preview in cat_shape_free_pack.previews.all %}<img data-gallery-source src="{{ preview.image.url }}" alt="intricate cat shaped maze page from The Cat Shape Maze Book {{ forloop.counter }}">{% endfor %}
         {% else %}
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (29).png' %}" alt="Страница книги 1">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (30).png' %}" alt="Страница книги 2">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (31).png' %}" alt="Правила прохождения лабиринтов">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (32).png' %}" alt="Пример кошачьего лабиринта 1">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (33).png' %}" alt="Пример кошачьего лабиринта 2">
-          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (34).png' %}" alt="Пример кошачьего лабиринта 3">
-          <img data-gallery-source src="{% static 'book3/Добавить заголовок (55).png' %}" alt="Пример кошачьего лабиринта 4">
-          <img data-gallery-source src="{% static 'book3/Добавить заголовок (56).png' %}" alt="Пример кошачьего лабиринта 5">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (29).png' %}" alt="The Cat Shape Maze Book sample page 1">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (30).png' %}" alt="Multi-grid cat mazes for expert solvers sample page 2">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (31).png' %}" alt="Cat shaped maze solving rules page">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (32).png' %}" alt="intricate cat shaped maze page from The Cat Shape Maze Book 1">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (33).png' %}" alt="honeycomb and triangle grid cat maze printable PDF page 2">
+          <img data-gallery-source src="{% static 'book3/Без названия (8.5 x 11 дюйм.) (34).png' %}" alt="hard geometric cat shaped maze for adults PDF page 3">
+          <img data-gallery-source src="{% static 'book3/Добавить заголовок (55).png' %}" alt="intricate cat shaped maze page from The Cat Shape Maze Book 4">
+          <img data-gallery-source src="{% static 'book3/Добавить заголовок (56).png' %}" alt="free printable hard mazes for adults PDF page 5">
         {% endif %}
       </template>
     </div>
@@ -48,7 +48,7 @@
   <dialog class="book-lightbox" data-book-lightbox aria-label="Предпросмотр страниц книги">
     <button class="book-lightbox-close" type="button" data-lightbox-close aria-label="Закрыть">&times;</button>
     <button class="book-gallery-arrow book-lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущее изображение">&#8249;</button>
-    <img data-lightbox-image src="{% if cat_shape_free_pack and cat_shape_free_pack.cover %}{{ cat_shape_free_pack.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="Обложка книги «Лабиринты в форме кошек»">
+    <img data-lightbox-image src="{% if cat_shape_free_pack and cat_shape_free_pack.cover %}{{ cat_shape_free_pack.cover.url }}{% else %}{% static 'book3/Добавить заголовок (54).png' %}{% endif %}" alt="The Cat Shape Maze Book free printable hard mazes PDF cover">
     <button class="book-gallery-arrow book-lightbox-next" type="button" data-lightbox-next aria-label="Следующее изображение">&#8250;</button>
     <span class="book-gallery-count" data-lightbox-count aria-live="polite">1 / 9</span>
   </dialog>
