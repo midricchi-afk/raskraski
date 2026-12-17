@@ -40,12 +40,12 @@
       </div>
     </details>
     <div class="kitten-sale-price">
-      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
-      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
+      <p><strong data-en="Paperback book:" data-ru="Бумажная книга:">Бумажная книга:</strong> 12.99$</p>
+      <p><strong data-en="PDF:" data-ru="Электронная книга PDF:">Электронная книга PDF:</strong> 8.99$</p>
     </div>
     <div class="product-actions">
-      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>
-      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% endif %}
+      <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · 12.99$" data-ru="В корзину · 12.99$">В корзину · 12.99$</a>
+      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>{% endif %}
       <a class="button book-buy-button" href="{{ product.amazon_url|default:'https://www.amazon.com/dp/B0HGCWQN9G' }}" target="_blank" rel="noopener noreferrer" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>
     </div>
   </div>

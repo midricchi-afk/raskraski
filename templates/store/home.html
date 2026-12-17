@@ -75,10 +75,10 @@
           <span class="tag">{{ product.audience }}</span><h3>{{ product.title }}</h3><p>{{ product.description|first_sentence }}</p>
           <details class="book-info-details"><summary data-en="Book description and details" data-ru="Описание и характеристики книги">Описание и характеристики книги</summary><div class="book-details-content"><p>{{ product.description }}</p>{% if product.details %}<div>{{ product.details|linebreaksbr }}</div>{% endif %}</div></details>
         {% if product.previews.exists %}<div class="previews">{% for preview in product.previews.all|slice:':3' %}<img src="{{ preview.image.url }}" alt="Inside page preview">{% endfor %}</div>{% endif %}
-        <p class="product-price-line"><span data-en="Paperback:" data-ru="&#1041;&#1091;&#1084;&#1072;&#1078;&#1085;&#1072;&#1103; &#1082;&#1085;&#1080;&#1075;&#1072;:">Paperback:</span> {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }} &middot; <span>PDF:</span> {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</p>
+        <p class="product-price-line"><span data-en="Paperback:" data-ru="&#1041;&#1091;&#1084;&#1072;&#1078;&#1085;&#1072;&#1103; &#1082;&#1085;&#1080;&#1075;&#1072;:">Paperback:</span> 12.99$ &middot; <span>PDF:</span> 8.99$</p>
         <div class="product-actions">
-            <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}">В корзину · {{ product.price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>
-            {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}" data-ru="Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}">Купить PDF · {{ product.pdf_price|floatformat:'-2u' }}{{ product.currency_symbol }}</a>{% endif %}
+            <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · 12.99$" data-ru="В корзину · 12.99$">В корзину · 12.99$</a>
+            {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>{% endif %}
             {% if product.amazon_url %}<a class="button book-buy-button" href="{{ product.amazon_url }}" target="_blank" rel="noopener" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>{% endif %}
         </div>
       </div>
@@ -280,8 +280,8 @@
       "author": { "@type": "Person", "name": "Clare Freeman" },
       "publisher": { "@type": "Organization", "name": "Puzzle Garden Pro" },
       "offers": [
-        { "@type": "Offer", "name": "PDF", "price": "{% if kitten_product %}{{ kitten_product.pdf_price|floatformat:'-2u' }}{% else %}8.99{% endif %}", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Paperback", "price": "{% if kitten_product %}{{ kitten_product.price|floatformat:'-2u' }}{% else %}12.99{% endif %}", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HT82P3XJ", "availability": "https://schema.org/InStock" }
+        { "@type": "Offer", "name": "PDF", "price": "8.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "12.99", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HT82P3XJ", "availability": "https://schema.org/InStock" }
       ]
     },
     {
@@ -293,8 +293,8 @@
       "author": { "@type": "Person", "name": "Valeriia Samodelko" },
       "publisher": { "@type": "Organization", "name": "Puzzle Garden Pro" },
       "offers": [
-        { "@type": "Offer", "name": "PDF", "price": "{% if logic_paths_product %}{{ logic_paths_product.pdf_price|floatformat:'-2u' }}{% else %}8.99{% endif %}", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Paperback", "price": "{% if logic_paths_product %}{{ logic_paths_product.price|floatformat:'-2u' }}{% else %}12.99{% endif %}", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGB6K6CG", "availability": "https://schema.org/InStock" }
+        { "@type": "Offer", "name": "PDF", "price": "8.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "12.99", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGB6K6CG", "availability": "https://schema.org/InStock" }
       ]
     },
     {
@@ -305,8 +305,8 @@
       "author": { "@type": "Person", "name": "Clare Freeman" },
       "publisher": { "@type": "Organization", "name": "Puzzle Garden Pro" },
       "offers": [
-        { "@type": "Offer", "name": "PDF", "price": "{% if cat_shape_product %}{{ cat_shape_product.pdf_price|floatformat:'-2u' }}{% else %}8.99{% endif %}", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Paperback", "price": "{% if cat_shape_product %}{{ cat_shape_product.price|floatformat:'-2u' }}{% else %}12.99{% endif %}", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGCWQN9G", "availability": "https://schema.org/InStock" }
+        { "@type": "Offer", "name": "PDF", "price": "8.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Paperback", "price": "12.99", "priceCurrency": "USD", "url": "https://www.amazon.com/dp/B0HGCWQN9G", "availability": "https://schema.org/InStock" }
       ]
     },
     {
