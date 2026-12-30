@@ -37,7 +37,7 @@
     </div>
     <div class="product-actions">
       <a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Add to cart · 12.99$" data-ru="В корзину · 12.99$">В корзину · 12.99$</a>
-      {% if product.payhip_url %}<a class="button book-buy-button" href="{{ product.payhip_url }}" target="_blank" rel="noopener" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>{% else %}<a class="button book-buy-button" href="{% url 'cart_add' product.id %}" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>{% endif %}
+      <a class="button book-buy-button" href="{% if product.payhip_url and 'payhip.com' not in product.payhip_url %}{{ product.payhip_url }}{% else %}https://freestock7.gumroad.com/l/kittens-garden-pdf{% endif %}" target="_blank" rel="noopener" data-en="Buy PDF · 8.99$" data-ru="Купить PDF · 8.99$">Купить PDF · 8.99$</a>
       <a class="button book-buy-button" href="{{ product.amazon_url|default:'https://www.amazon.com/dp/B0HT82P3XJ' }}" target="_blank" rel="noopener noreferrer" data-en="Buy paperback on Amazon" data-ru="Купить бумажную книгу на Amazon">Купить бумажную книгу на Amazon</a>
     </div>
   </div>
