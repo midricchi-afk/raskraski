@@ -16,6 +16,12 @@ class PDFUploadFormMixin:
 
 
 class ProductAdminForm(PDFUploadFormMixin, forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'payhip_url' in self.fields:
+            self.fields['payhip_url'].label = 'Ссылка на покупку PDF / Gumroad URL'
+            self.fields['payhip_url'].help_text = 'Укажите ссылку Gumroad для покупки PDF. Если оставить пустым, подставится стандартная ссылка Gumroad для этой книги.'
+
     class Meta:
         model = Product
         fields = '__all__'
